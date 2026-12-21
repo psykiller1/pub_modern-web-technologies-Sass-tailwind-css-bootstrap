@@ -1,0 +1,9 @@
+// 학습 순서 12 · abstracts · 함수
+//
+// 간격 단계를 길이로 변경.
+
+@use "variables" as vars;
+
+@function space($step) {
+    @return vars.$space * $step;
+}

@@ -1,0 +1,68 @@
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.save-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ghost {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.save-button:hover {
+  background: #1dd890;
+}
+
+.ghost:hover {
+  background: #cbd5e1;
+}
+
+.quiet {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #c3f33f;
+  color: #ee932a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 768px) {
+  .stack {
+    flex-direction: row;
+    gap: 16px;
+  }
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+@media (min-width:768px) {
+  .btn {
+    width: 50%;
+  }
+}/*# sourceMappingURL=07_mixins.css.map */

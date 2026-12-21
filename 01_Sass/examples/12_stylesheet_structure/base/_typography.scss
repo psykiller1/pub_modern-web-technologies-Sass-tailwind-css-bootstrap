@@ -1,0 +1,17 @@
+// 학습 순서 12 · base · 글자
+//
+// abstracts 를 a 라는 네임스페이스로 불러 글꼴과 본문 색을 적용.
+
+@use "../abstracts" as a;
+
+body {
+    font-family: a.$font-sans;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: a.$ink;
+    background: a.$surface;
+}
+
+a {
+    color: a.$primary;
+}

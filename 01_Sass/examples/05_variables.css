@@ -1,0 +1,20 @@
+.token-primary {
+  color: #2563eb;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.note-flag {
+  --compiled-at-build: true;
+}
+
+.align-left {
+  text-align: left;
+}
+
+:root {
+  --space: 8px;
+  --ink: #0f172a;
+}/*# sourceMappingURL=05_variables.css.map */

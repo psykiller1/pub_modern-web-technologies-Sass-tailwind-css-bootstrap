@@ -1,0 +1,36 @@
+.panel, .card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.card {
+  padding: 16px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.tag, .pill {
+  display: inline-block;
+  border-radius: 999px;
+}
+
+.pill {
+  padding: 4px 10px;
+}
+
+@media (min-width: 768px) {
+  .card, .panel {
+    border: 1px solid #ec6517;
+    border-radius: 50px;
+    background: #95dbc6;
+  }
+  .card {
+    padding: 32px;
+  }
+  .panel {
+    padding: 48px;
+  }
+}/*# sourceMappingURL=09_extend.css.map */

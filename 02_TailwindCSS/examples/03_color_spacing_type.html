@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>03 · 색, 여백, 크기, 글자</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-white text-slate-900 antialiased">
+    <!--
+    ##################################################################################################################
+
+                < 색, 여백, 크기, 글자 >
+
+     - p-4 m-2 gap-4     : padding, margin, flex/grid 간격. 숫자는 0.25rem 단위
+     - w-full max-w-sm   : 너비 100%, 최대 24rem
+     - h-16              : 높이 4rem
+     - text-sm text-3xl  : 글자 크기
+     - font-medium font-bold : 글자 굵기
+     - leading-relaxed tracking-tight : 줄 간격, 자간
+     - text-center       : 정렬( text-align: center; )
+
+    ##################################################################################################################
+    -->
+    <main class="mx-auto max-w-3xl space-y-12 px-6 py-12">
+        <header>
+            <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 03</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">색, 여백, 크기, 글자</h1>
+        </header>
+
+        <section class="space-y-2">
+            <h2 class="text-lg font-semibold">색</h2>
+
+            <!--
+                | 클래스         | 효과                                   | 실제 CSS / 비고                                                      |
+                |----------------|----------------------------------------|----------------------------------------------------------------------|
+                | grid           | 그리드 컨테이너로 전환                  | display: grid                                                       |
+                | grid-cols-2    | 열을 2개로 고정                         | grid-template-columns: repeat(2, minmax(0, 1fr))                    |
+                | gap-2          | 자식 사이 간격 0.5rem                   | gap: 0.5rem                                                         |
+                | sm:grid-cols-4 | sm 이상(640px~)에서 열을 4개로          | @media (min-width: 640px) { grid-template-columns: repeat(4, ...) } |
+
+                - grid-cols-{숫자} : 숫자만큼 열 생성. grid-cols-1 ~ grid-cols-n 사용 가능
+
+                - sm: 접두사 : Tailwind 의 반응형 브레이크포인트 접두사 중 하나로, "small" 화면 크기를 의미.
+                               sm(640px) 이상 화면에서만 적용되는 반응형 변형.
+                               접두사가 없으면 모든 크기에서 적용.
+                               실제 CSS 에서의 배치가 뒤에 올수록 우선순위가 높아지는데, Tailwind 는 항상
+                               sm → md → lg → xl → 2xl 순서로 고정해서 CSS 를 생성하고 겹치는 범위 부분은
+                               마찬가지로 뒤에 오는 클래스가 우선순위가 높아짐.
+
+                - 모바일 우선 설계 : 개발자는 작은 화면용을 기본으로 작성하면서, 큰 화면용으로 점점 덮어쓰는
+                                     방식으로 작성하면 CSS 순서는 프레임워크가 알아서 보장.
+
+                    | 접두사       | 의미        | 최소 너비 |
+                    |--------------|-------------|-----------|
+                    | sm(min-sm)   | small       | 640px     |
+                    | md(min-md)   | medium      | 768px     |
+                    | lg(min-lg)   | large       | 1024px    |
+                    | xl(min-xl)   | extra large | 1280px    |
+                    | 2xl(min-2xl) | 2x large    | 1536px    |
+
+                    - "이 크기 이하에서만" 적용하려면 max-sm:, max-md: 등 max- 변형 사용.
+                    
+                    - 임의 너비 지정 : min-[500px]:, max-[700px]: 처럼 대괄호로 직접 입력 가능.
+                        class="grid grid-cols-2 gap-2 min-[500px]:grid-cols-4 max-[900px]:gap-4"
+                            -> 500px 이상에서 4열, 900px 이하에서 간격 1rem
+
+                    - sm:grid-cols-4 : 실제 CSS 에서 .sm\:grid-cols-4 와 같은 선택자 형식으로 생성.
+                                       이때 \: 는 이스케이프 문자로써, CSS 선택자에서의 : 가 의사 클래스(pseudo-class)를
+                                       나타내는 예약 문자이므로, 이를 이스케이프 처리하기 위함.
+
+                                       - 이와 비슷한 원리로 다른 특수문자들도 아래와 같이 이스케이프 처리
+                                            | 클래스명            | CSS 선택자                  | 이스케이프 대상 |
+                                            |---------------------|-----------------------------|-----------------|
+                                            | sm:grid-cols-4      | .sm\:grid-cols-4            | :             |
+                                            | w-[100px]           | .w-\[100px\]                | [, ]        |
+                                            | hover:bg-blue-700   | .hover\:bg-blue-700:hover   | :             |
+
+
+                ※ minmax(0, 1fr) : 열의 최소 너비를 0 으로 설정함으로써, 열이 컨테이너에 맞춰 자유롭게 줄어들어
+                                    내용이 넘치면 해당 요소 안에서 줄바꿈/말줄임 처리를 할 수 있도록 하고, 나머지 공간은 균등하게 배분.
+                                    이처럼 예측 가능한 균등 분할을 보장하기 위해, Tailwind 에서는 모든 grid-cols-N 에 해당 패턴을 적용.
+            -->
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+
+                <!--
+                            < 색 단계 >
+
+                    - 같은 blue 팔레트에서 밝기만 바꿔 막대를 생성.
+                    - 글자의 명도를 조절하여 밝은 배경에는 text-blue-950, 어두운 배경에는 text-white 를 사용.
+                -->
+                <p class="rounded-lg bg-blue-100 px-3 py-6 text-center text-sm font-medium text-blue-950">blue-100</p>
+                <p class="rounded-lg bg-blue-300 px-3 py-6 text-center text-sm font-medium text-blue-950">blue-300</p>
+                <p class="rounded-lg bg-blue-600 px-3 py-6 text-center text-sm font-medium text-white">blue-600</p>
+                <p class="rounded-lg bg-blue-900 px-3 py-6 text-center text-sm font-medium text-white">blue-900</p>
+            </div>
+        </section>
+
+        <!--
+                < 여백 스케일 >
+
+            - 안쪽 흰 상자(텍스트)는 같은 크기이고, 노란 상자의 안쪽 여백(padding)만 p-2/p-4/p-8 로 다르게 설정.
+            - items-end 로 아래쪽을 맞추고 있어, 노란 상자의 padding 이 클수록 노란 상자가 더 위로 올라가도록 설정.
+            - 화면을 확대하거나 줄였을 때, flex-wrap 을 사용하여 줄바꿈이 발생하면 아래쪽 정렬이 유지되도록 설정.
+        -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-semibold">여백</h2>
+            <div class="flex flex-wrap items-end gap-4 bg-slate-100 p-4">
+                <div class="bg-amber-200 p-2"><span class="block bg-white px-2 py-1 text-sm">p-2</span></div>
+                <div class="bg-amber-200 p-4"><span class="block bg-white px-2 py-1 text-sm">p-4</span></div>
+                <div class="bg-amber-200 p-8"><span class="block bg-white px-2 py-1 text-sm">p-8</span></div>
+            </div>
+        </section>
+
+        <!--
+            < 크기 >
+
+            - w-16 h-16 은 4rem 정사각
+            - w-full 은 부모 너비에 맞추어 채우되, max-w-sm 을 통해 최대 24rem(384px)으로 제한.
+        -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-semibold">크기</h2>
+            <div class="flex items-center gap-4">
+                <div class="h-16 w-16 rounded-lg bg-slate-800"></div>
+                <div class="h-16 w-full max-w-sm rounded-lg bg-slate-300"></div>
+            </div>
+        </section>
+
+        <!--
+            < 글자 >
+
+            - max-w-prose: 본문 폭을 65ch 로 제한. 여기서 ch 는 "0" 글자 하나의 너비를 1로 재는 단위로,
+              대략 한 줄에 60 ~ 75자가 들어가는 가독성 좋은 길이.
+            - max-w-xs ~ max-w-7xl 는 20rem~80rem 의 "고정 픽셀" 폭이라 폰트와 무관하게 항상 같은 크기
+              (카드·레이아웃용)인 반면, max-w-prose 는 "글자 수 기준" 폭이라 폰트 크기가 커지면 폭도
+              자동으로 늘어나는 텍스트 본문 전용이며, 결과적으로 ch는 상대 단위라서 max-width: 65ch는
+              그 요소의 폰트 크기에 비례.
+        -->
+        <section class="space-y-2">
+            <h2 class="text-lg font-semibold">글자</h2>
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">label</p>
+            <p class="text-3xl font-bold tracking-tight">제목 크기</p>
+            <p class="max-w-prose text-base leading-relaxed text-slate-600">본문은 한 줄의 길이를 max-w-prose 로 제한하고
+                leading-relaxed 로 줄 간격을 넓힌다.</p>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+// 학습 순서 12 · base · 리셋
+//
+// 브라우저 기본 여백을 맞추고, 이후 너비 계산이 padding 과 border 를 포함하도록 설정.
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}

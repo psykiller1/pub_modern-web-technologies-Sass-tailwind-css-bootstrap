@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>01 · Tailwind CSS 환경</title>
+    <!--
+    ##################################################################################################################
+
+                < Tailwind CSS 환경의 주요 구성 >
+
+    - Tailwind CSS : 작은 유틸리티 클래스를 HTML 에 조합해 디자인을 적용하는 CSS 프레임워크로써,
+                     HTML 에 사용한 클래스에 필요한 CSS 를 생성해 페이지에 스타일을 적용.
+    
+    - Play CDN : 빌드 없이 브라우저에서 유틸리티 클래스를 생성하는 학습용 스크립트
+
+    - 이 파일은 별도의 빌드없이 Play CDN 으로 바로 동작.
+    - Play CDN 은 학습과 테스트에 사용하고, 배포 페이지는 CLI 가 만든 CSS 파일을 link 로 연결.
+    -->
+
+    <!-- Play CDN 스크립트 : 브라우저에서 Tailwind CSS 유틸리티와 Tailwind 전용 CSS 문법을 처리. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- type="text/tailwindcss" : 이 style 블록의 내용을 Tailwind 가 읽어 처리하도록 표시. -->
+    <style type="text/tailwindcss">
+
+        /* 
+            < @theme >
+            
+            - 색, 글꼴, 간격을 설계 토큰으로 추가하는 CSS 블록
+            - 여기서 정의한 변수는 :root 의 CSS 변수(--color-brand)로 컴파일되며, HTML 에서 실제로
+              사용한 클래스만 자동으로 유틸리티 소스로 인식되어, 해당 클래스에 대응되는
+              .text-brand, .bg-brand, .border-brand 등의 클래스 이름으로 변환되어 아래와같이 CSS 가 생성.
+
+                :root { --color-brand: #2563eb; }
+
+                ↓  HTML 에서 해당 클래스 사용 시 아래 스타일이 적용
+                
+                .text-brand { color: var(--color-brand); }
+                .bg-brand   { background-color: var(--color-brand); }
+                .border-brand { border-color: var(--color-brand); }
+                ...
+
+            ※ Unknown at rule @themecss(unknownAtRules) :  에디터의 기본 CSS 검사기가 Tailwind 전용 규칙을 몰라서 띄우는 경고.
+        */
+        @theme {
+
+            /* 
+               --{네임스페이스}-{클래스명}
+                   ↑                  ↑
+                   유틸리티 "종류"     변형 키
+                   (color, font...)   (brand, display...)
+            */
+            --color-brand: #2563eb;
+        }
+    </style>
+</head>
+
+<!--
+                        < class="..." 에서의 유틸리티 클래스 자동완성 >
+
+    - class="..." 에서의 유틸리티 클래스를 모두 암기할 필요는 없고, Tailwind CSS IntelliSense(Tailwind Labs, bradlc)
+      확장 프로그램을 사용하면 자동완성 기능을 사용 가능.
+
+    - 단, Tailwind IntelliSense 가 v4 를 인식하게 하려면 input.css(input 는 임의 명칭) 와 같은 Tailwind 를 가져오는
+      CSS 파일이 필요하며, 해당 CSS 파일에 @import "tailwindcss";  가 선언되어 있어야함에 주의.
+
+    =================================================================================================================================
+
+            < 화면에서 확인할 사항 >
+
+    - bg-slate-200    : 페이지 배경색. slate 팔레트에서 연한 회청색.
+                            - `slate` - 차가운 회청색 (blue-gray) - `#64748b` 계열
+                            - `gray` - 순수한 회색 - `#6b7280` 계열
+                            - `zinc` - 금속성 회색 (약간 푸름) - `#52525b` 계열
+                            - `neutral` - 완전히 중성인 회색 - `#525252` 계열
+                            - `stone` - 따뜻한 베이지 회색 - `#78716c` 계열
+                        팔레트는 50(가장 밝음)부터 950(가장 어두움)까지 11단계로 구성되어 있는 명도와 유사.
+                        50 → 100 → 200 → 300 → 400 → 500 → 600 → 700 → 800 → 900 → 950
+                        단계 값을 생략하면 기본값(500)이 적용.
+                        투명도 적용시에는 /<알파값> 을 사용 ( 예: bg-slate-200/50 )
+
+    - text-slate-500  : 본문 글자색. slate 팔레트에서 기준이 되는 중간 색.
+
+    - antialiased     : 글자 깨짐 방지(글자 렌더링 품질 개선)
+                        일반 CSS 속성 : -webkit-font-smoothing: antialiased;  에 대응.
+                        ( Chrome, Safari, Edge 등에서 글자 가장자리를 부드럽게(회색 톤으로) 렌더링. macOS/iOS에서 특히 효과가 큼 )
+
+    - mx-auto         : 좌우 margin auto. 블록을 가운데로. ( mx 의 x 는 가로축을 의미, 상하 margin auto 는 my-auto )
+
+    - max-w-3xl       : 본문 가로 최대 너비를 3xl 스케일로 고정 - max-width
+
+                            < max-w 스케일 >  - Tailwind CSS 의 고정 너비 단계
+                        | 클래스       | 최대 너비 | 픽셀    | 용도              |
+                        |--------------|----------|---------|-------------------|
+                        | max-w-xs     | 20rem    | 320px   | 매우 좁음          |
+                        | max-w-sm     | 24rem    | 384px   | 작은 카드          |
+                        | max-w-md     | 28rem    | 448px   | 본문 좁은 폭       |
+                        | max-w-lg     | 32rem    | 512px   | 중간               |
+                        | max-w-xl     | 36rem    | 576px   | 넓은 본문          |
+                        | max-w-2xl    | 42rem    | 672px   | 읽기 좋은 긴 본문  |
+                        | max-w-3xl    | 48rem    | 768px   | 이 파일에서 사용   |
+                        | max-w-4xl    | 56rem    | 896px   | 더 넓은 본문       |
+                        | max-w-5xl    | 64rem    | 1024px  | 콘텐츠 영역        |
+                        | max-w-6xl    | 72rem    | 1152px  | 와이드 콘텐츠      |
+                        | max-w-7xl    | 80rem    | 1280px  | 최대 일반 폭       |
+                        
+    
+    - px-6 py-12      : 패딩의 좌우 1.5rem(24px), 상하 3rem(48px). 간격 1단계는 0.25rem(4px)
+
+    - text-sm         : 글자 크기 1단계 (0.875rem)
+
+                            < 글자 크기 스케일 >  sm 은 small 의 약자, text-base 가 sm 다음 단계
+                        
+                        - 단계가 올라갈수록 글자가 커짐 (xs < sm < base < lg < xl < 2xl ...)
+
+                        | 클래스      | 크기        | px 환산 | 라인 높이  |
+                        |-------------|-------------|---------|------------|
+                        | text-xs     | 0.75rem     | 12px    | 1rem       |
+                        | text-sm     | 0.875rem    | 14px    | 1.25rem    |
+                        | text-base   | 1rem        | 16px    | 1.5rem     |
+                        | text-lg     | 1.125rem    | 18px    | 1.75rem    |
+                        | text-xl     | 1.25rem     | 20px    | 1.75rem    |
+                        | text-2xl    | 1.5rem      | 24px    | 2rem       |
+                        | text-3xl~9xl| 점점 커짐   | -       | -          |
+
+                        - 임의 값 지정  : text-[15px] 처럼 대괄호로 직접 입력 가능
+
+    - font-semibold   : 글자 두께 (font-weight 600, 준굵게)
+
+                            < 글자 두께 스케일 >  font- 접두사는 굵기와 글꼴 패밀리를 겸함
+
+                        - font-{굵기} = 두께, font-{이름} = 글꼴 (font-sans, font-mono)
+                        - 숫자가 클수록 글자가 굵어지며, 폰트가 해당 굵기를 지원해야 실제로 적용
+
+                        | 클래스          | font-weight | 설명        |
+                        |-----------------|-------------|-------------|
+                        | font-thin       | 100         | 아주 가늘게 |
+                        | font-extralight | 200         | 아주 연하게 |
+                        | font-light      | 300         | 연하게      |
+                        | font-normal     | 400         | 보통(기본값)|
+                        | font-medium     | 500         | 중간        |
+                        | font-semibold   | 600         | 준굵게      |
+                        | font-bold       | 700         | 굵게        |
+                        | font-extrabold  | 800         | 아주 굵게   |
+                        | font-black      | 900         | 최대 굵기   |
+
+                        - 임의 값 지정 : font-[550] 처럼 대괄호로 숫자 직접 입력 가능
+                          (실제 굵기는 폰트 지원 범위에 따라 브라우저가 가장 가까운 값으로 적용)
+
+    - tracking-wide   : 글자 간격
+    
+                            < tracking (letter-spacing, 자간) 스케일 >  tracking-접두사, 값이 클수록 글자 간격이 넓어짐
+
+                        | 클래스             | letter-spacing | 설명          |
+                        |--------------------|----------------|---------------|
+                        | tracking-tighter   | -0.05em        | 아주 좁게     |
+                        | tracking-tight     | -0.025em       | 좁게          |
+                        | tracking-normal    | 0em            | 보통(기본값)  |
+                        | tracking-wide      | 0.025em        | 넓게          |
+                        | tracking-wider     | 0.05em         | 더 넓게       |
+                        | tracking-widest    | 0.1em          | 가장 넓게     |
+
+                        - 임의 값 지정 : tracking-[0.2em] 처럼 대괄호로 직접 입력 가능
+
+    - text-brand      : @theme 의 --color-brand 에서 만들어진 글자색
+    - mt-2            : 상단 margin 2단계 (0.5rem)
+    - text-3xl        : 글자 크기 3단계 (1.875rem)
+    - font-bold       : 글자 두께
+    - tracking-tight  : 글자 간격 좁게
+    
+    - mt-4            : 상단 margin 4단계 (1rem)
+
+                            < mt / m(상하좌우) 계열 (margin) 스케일 >  숫자는 간격 단계, 1단계 = 0.25rem(4px)
+
+                        - mt = 위쪽, mb = 아래쪽, ml/mr = 좌/우, mx/my = 양쪽
+                        - mt-2 = 위쪽 margin 2단계 = 0.5rem (8px), 음수는 -mt-4 형태
+
+                        | 클래스 | 값       | px 환산 | 비고        |
+                        |--------|----------|---------|-------------|
+                        | m-0    | 0        | 0px     | 여백 없음   |
+                        | m-1    | 0.25rem  | 4px     |             |
+                        | m-2    | 0.5rem   | 8px     |             |
+                        | m-4    | 1rem     | 16px    |             |
+                        | m-8    | 2rem     | 32px    |             |
+                        | m-auto | auto     | -       | 가운데 정렬 |
+                        | m-px   | 1px      | 1px     | 최소 여백   |
+
+                        - 임의 값 지정 : mt-[10px], mb-[20px], m-[30px] 처럼 대괄호로 직접 입력 가능
+
+    - leading-relaxed : 줄 간격 느슨하게
+
+                            < leading (line-height, 줄 간격) 스케일 >  숫자는 배율, 클래스 없으면 보통 1.5
+
+                        | 클래스           | line-height | 설명              |
+                        |------------------|-------------|-------------------|
+                        | leading-none     | 1           | 줄 간격 없음      |
+                        | leading-tight    | 1.25        | 좁게              |
+                        | leading-snug     | 1.375       | 약간 좁게         |
+                        | leading-normal   | 1.5         | 보통(기본값)      |
+                        | leading-relaxed  | 1.625       | 느슨하게          |
+                        | leading-loose    | 2           | 매우 느슨하게     |
+
+                        - 임의 값 지정 : leading-[1.8] 처럼 대괄호로 직접 입력 가능
+
+    - rounded-xl      : 모서리를 둥글게 (12px)
+    
+                            < rounded 계열 (border-radius) 스케일 >  sm/md/lg/xl 같은 이름 단계로 크기를 지정
+
+                        - 이 파일은 Tailwind v4(Play CDN) 기준. v3 에는 rounded-xs, rounded-4xl 이 없고
+                          rounded-sm 이 0.125rem 이라 한 단계씩 다름
+                        - rounded-t, rounded-b, rounded-l, rounded-r, rounded-tl, rounded-tr, rounded-bl, rounded-br 등 방향 지정 가능
+                          (v4 에서는 rounded-s, rounded-e, rounded-ss, rounded-se 등 논리 방향 클래스도 추가됨)
+
+                        | 클래스       | 값       | px 환산 | 비고                       |
+                        |--------------|----------|---------|----------------------------|
+                        | rounded-none | 0        | 0px     | 둥글지 않음                |
+                        | rounded-xs   | 0.125rem | 2px     | v4 에서 추가               |
+                        | rounded-sm   | 0.25rem  | 4px     |                            |
+                        | rounded      | 0.25rem  | 4px     | rounded-sm 과 동일          |
+                        | rounded-md   | 0.375rem | 6px     |                            |
+                        | rounded-lg   | 0.5rem   | 8px     |                            |
+                        | rounded-xl   | 0.75rem  | 12px    |                            |
+                        | rounded-2xl  | 1rem     | 16px    |                            |
+                        | rounded-3xl  | 1.5rem   | 24px    |                            |
+                        | rounded-4xl  | 2rem     | 32px    | v4 에서 추가               |
+                        | rounded-full | 9999px   | -       | 요소가 정사각형이면 완전 원 |
+
+                        - 임의 값 지정 : rounded-[10px], rounded-t-[15px] 등 대괄호로 직접 입력 가능
+
+    - text-white : 텍스트 색상을 흰색으로 설정.
+                   white, black, transparent, current 등은 팔레트가 아니라 단일 색상이라, -500 과 같은 단계가 붙지 않음
+                   slate, red 등 팔레트 색상은 50 ~ 950 단계가 있어 반드시 단계를 붙여야 함 (text-red 만으로는 동작 안 함)
+
+                            < 색상 클래스 형태 >  색상 유틸리티는 {색상} 또는 {색상}-{단계} 형태
+
+                        - 접두사에 따라 text-(글자색), bg-(배경색), border-(테두리색) 등으로 바뀜
+
+                        | 형태                        | 클래스 예        | 결과            |
+                        |-----------------------------|------------------|-----------------|
+                        | 숫자 생략 (단일 색)         | text-white       | #ffffff         |
+                        |                             | text-black       | #000000         |
+                        |                             | text-transparent | 투명            |
+                        |                             | text-current     | 현재 글자색 상속 |
+                        | 숫자 필수 (팔레트)          | text-slate-600   | slate 600 단계  |
+                        |                             | bg-brand         | @theme 토큰 색  |
+
+                        - 임의 값 지정 : text-[#1e40af], bg-[rgb(30,64,175)] 처럼 대괄호로 색상 직접 입력 가능
+-->
+
+<body class="bg-slate-200 text-slate-500 antialiased">
+    <main class="mx-auto max-w-3xl px-6 py-12">
+        <p class="text-sm font-semibold tracking-wide text-brand">학습 순서 01</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight">Tailwind CSS 환경</h1>
+        <p class="mt-4 text-lg leading-relaxed text-slate-600">
+            이 페이지의 여백, 색, 글자 크기는 스타일 시트가 아니라 요소의 class 속성에 있다.
+            소스 상단 주석의 CLI 순서로 같은 클래스를 정적 CSS로 바꿀 수 있다.
+        </p>
+        <p class="mt-8 rounded-xl bg-brand px-4 py-3 font-semibold text-white">bg-brand · #2563eb</p>
+    </main>
+</body>
+
+</html>
+
+<!-- 
+    ##################################################################################################################
+
+                < 로컬 빌드 순서 >  - 배포용 정적 CSS 생성
+
+    1. Node.js 가 설치된 디렉터리에서 패키지를 설치.
+
+        npm install tailwindcss @tailwindcss/cli
+
+    2. input.css 파일을 만들고 다음 한 줄을 삽입. ( .css 파일은 임의 명칭 )
+
+        @import "tailwindcss";
+
+    3. HTML 이 있는 폴더를 읽어 정적 CSS 를 자동 생성.
+
+        npx @tailwindcss/cli -i input.css -o styles.css                  - 한 번만 실행
+        npx @tailwindcss/cli -i input.css -o styles.css --watch          - 지속 감시하여 변경 시 자동으로 styles.css 파일을 재생성
+
+            < CLI 옵션 설명 >
+
+        | 옵션      | 의미                                    | 설명                                              |
+        |-----------|-----------------------------------------|---------------------------------------------------|
+        | -i <파일> | input  : 입력 CSS 파일 경로             | input.css 를 읽어 Tailwind CSS 를 컴파일           |
+        | -o <파일> | output : 출력 CSS 파일 경로             | 컴파일 결과를 styles.css 로 저장                   |
+        | --watch   | watch   : 파일 변경 감시 모드           | input.css 나 HTML 파일 변경 시 자동으로 재빌드     |
+        |           |                                         | (터미널이 계속 실행 중인 상태로 보이는 것이 정상,  |
+        |           |                                         |  중지하려면 Ctrl + C)                             |
+
+    4. HTML 에서는 Play CDN script 와 style 블록을 제거하고 styles.css 를 연결.
+
+        <link rel="stylesheet" href="styles.css">
+
+
+    5. 프로젝트 전용 색은 input.css 의 @theme 블록에 추가.
+
+        @theme {
+            --color-brand: #2563eb;
+        }
+-->

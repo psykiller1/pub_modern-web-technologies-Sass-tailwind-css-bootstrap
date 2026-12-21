@@ -1,0 +1,14 @@
+// 학습 순서 12 · abstracts · 믹스인
+//
+// 버튼의 공통 선언. 배경색과 텍스트 색상은 호출하는 구성요소가 직접 넘김.
+
+@mixin button-base($background, $color) {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: $background;
+    color: $color;
+    font-weight: 700;
+    text-decoration: none;
+}

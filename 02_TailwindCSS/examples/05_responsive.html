@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>05 · 반응형 디자인</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!--
+    ##################################################################################################################
+
+                < 반응형 변형 >
+
+     - 접두사 없음  : 모든 화면 너비(모바일 우선)
+     - sm:          : 640px 이상(작은 태블릿 이상)
+     - md:          : 768px 이상(태블릿 이상)
+     - lg:          : 1024px 이상(데스크톱 이상)
+     - xl:          : 1280px 이상(큰 데스크톱 이상)
+     - 2xl:         : 1536px 이상(거대 데스크톱 이상)
+
+     - 접두사가 없는 클래스가 기본이고, 더 넓은 화면의 클래스가 그 위를 덮는 형식.
+     - 모바일 화면을 먼저 작성하고 sm:, md: 를 덧붙이는 순서로 작성.
+     - 당 예시에서는 브라우저 창을 768px, 1024px 전후로 줄여 열 개수와 글자 크기가 바뀌는지 확인.
+
+    ##################################################################################################################
+    -->
+    <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 05</p>
+        <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">화면 너비에 따라 바뀌는 클래스</h1>
+        <p class="mt-3 max-w-2xl text-slate-600">기본은 한 열과 작은 제목이다. md 부터 두 열, lg 부터 세 열과 더 큰 제목이 된다.</p>
+
+        <!--
+            < 열 개수 >
+
+            - grid-cols-1           : 기본 한 열
+            - md:grid-cols-2        : 768px 이상 두 열
+            - lg:grid-cols-3        : 1024px 이상 세 열
+        -->
+        <section class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <article class="rounded-xl bg-white p-5 shadow-sm">
+                <h2 class="font-semibold">기본</h2>
+                <p class="mt-2 text-sm text-slate-600">접두사 없는 p-5, rounded-xl 은 모든 너비에 적용된다.</p>
+            </article>
+            <article class="rounded-xl bg-white p-5 shadow-sm">
+                <h2 class="font-semibold">md</h2>
+                <p class="mt-2 text-sm text-slate-600">768px 이상에서 이 칸은 두 번째 열로 올라간다.</p>
+            </article>
+            <article class="rounded-xl bg-blue-600 p-5 text-white shadow-sm md:col-span-2 lg:col-span-1">
+                <h2 class="font-semibold">lg</h2>
+                <p class="mt-2 text-sm text-blue-100">중간 너비에서는 두 칸을 쓰고, 1024px 이상에서는 한 칸으로 돌아온다.</p>
+            </article>
+        </section>
+
+        <!--
+            < 보이는 요소 바꾸기 >
+
+            - md:hidden       : 768px 이상에서 해당 요소를 보이지 않도록 설정.
+            - hidden md:block : 768px 미만에서는 감추고, 그 이상에서 블록으로 보이도록 설정.
+
+            ####################################################################################
+
+                    < display 유틸리티 대응표 >
+
+            hidden                    ->    display: none 
+            block                     ->    display: block 
+            inline                    ->    display: inline
+            inline-block              ->    display: inline-block
+            flex                      ->    display: flex
+            grid                      ->    display: grid
+            inline-flex / inline-grid ->    각각의 인라인 버전
+
+                    < visibility 유틸리티 대응표 >
+
+            invisible                 ->    visibility: hidden
+            visible                   ->    visibility: visible
+        -->
+        <p class="mt-8 rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-950 md:hidden">좁은 화면에서만 보이는 안내</p>
+        <p class="mt-8 hidden rounded-lg bg-emerald-100 px-4 py-3 text-sm text-emerald-950 md:block">768px 이상에서만 보이는 안내
+        </p>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+// 학습 순서 07 · Sass · 믹스인 (Mixins)
+//
+// 컴파일 :
+//   npx sass 07_mixins.scss 07_mixins.css
+
+// ##################################################################################################################
+//
+//            < 믹스인의 주요 기능 >
+//
+// - @mixin 이름 { }              : 선언 묶음을 정의
+// - @mixin 이름($인자) { }       : @include 호출 시 값을 받는 믹스인
+// - $인자: 기본값                : @include 호출 시 생략할 수 있는 인자
+// - @include 이름;               : @include로 믹스인을 현재 선택자에 포함
+// - @include 이름(값);           : @include 호출 시 순서대로 인자를 전달
+// - @include 이름($인자: 값);    : @include 호출 시 이름과 함께 인자 전달
+// - @content                     : 호출하는 쪽에서 넘긴 선언 블록이 들어갈 자리
+//
+// - 믹스인은 @include 를 통해 CSS 선언을 그룹핑하여 재사용 가능.
+//
+// ##################################################################################################################
+
+//            < 인자가 없는 믹스인 >
+//
+// - 여러 선택자에서 완전히 같은 선언 묶음을 반복할 때 사용.
+// - @include 위치의 선언 블록 안에 믹스인 내용이 풀려 컴파일.
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-actions {
+    @include flex-center;
+    gap: 12px;
+    min-height: 48px;
+}
+
+// ##################################################################################################################
+
+//            < 인자와 기본값 >
+//
+// - 일반 함수 정의에서의 인자 개념과 동일. ( $background, $color 는 둘 다 인자 )
+// - $background 는 기본값이 할당되어 있지 않으므로, @include 에서 호출시 마다 값을 넘겨야 함.
+// - $color 는 기본값이 할당되어 있으므로 @include 에서 호출시 값을 전달하거나, 호출시 값을 생략하면 기본값으로 할당.
+
+@mixin button-skin($background, $color: #fff) {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: $background;
+    color: $color;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.save-button {
+    @include button-skin(#2563eb);
+}
+
+.ghost {
+    @include button-skin(#e2e8f0, #0f172a);
+}
+
+.save-button:hover {
+    background: #1dd890;
+}
+
+.ghost:hover {
+    background: #cbd5e1;
+}
+
+// ##################################################################################################################
+
+//            < 키워드 인자 >
+//
+// - @include 호출 시 @mixin 함수의 인자($background, $color)를 키워드로 지정하면 정의 순서와 다르게 호출 가능.
+
+.quiet {
+    @include button-skin($color: #ee932a, $background: #c3f33f);
+}
+
+// ##################################################################################################################
+
+//            < @content >
+//
+// - 믹스인 안의 @content 자리에, 호출할 때 중괄호로 넘긴 선언이 배치되고, 해당 중괄호의 주체가
+//   @include 호출 시점의 주 선택자가 배치되어 컴파일.
+// - 미디어 쿼리, 상태 래퍼처럼 "감싸는 구조"는 믹스인에 두고, 그 안의 내용은 @include 호출 쪽에 배치.
+// - 껍데기(@mixin 에서의 "감싸는 구조")만 재사용하고 내용(@include 에서의 중괄호 부분)은 호출자가
+//   결정하므로, 일반 인자($background, $color 등)는 "값" 하나만 넘길 수 있지만, @content 는 선언 블록
+//   전체(여러 속성, 중첩 규칙, 심지어 다른 @include)를 넘기는 것이 가능.
+
+@mixin from($min-width) {
+    @media (min-width: $min-width) {
+        @content;
+    }
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+
+    @include from(768px) {
+        flex-direction: row;
+        gap: 16px;
+    }
+}
+
+// 반응형/호버 래퍼를 범용으로 정의
+@mixin hover-wrap {
+    &:hover {
+        @content;
+    }
+}
+
+@mixin at($query) {
+    @media #{$query} {
+        @content;
+    }
+}
+
+.btn {
+    @include hover-wrap {
+        opacity: 0.8;
+    }
+
+    @include at("(min-width:768px)") {
+        width: 50%;
+    }
+}

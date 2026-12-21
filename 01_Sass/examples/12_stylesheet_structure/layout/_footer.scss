@@ -1,0 +1,9 @@
+// 학습 순서 12 · layout · 푸터
+
+@use "../abstracts" as a;
+
+.site-footer {
+    padding: a.space(3);
+    color: a.$muted;
+    border-top: 1px solid a.$line;
+}

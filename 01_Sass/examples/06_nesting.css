@@ -1,0 +1,63 @@
+.card {
+  padding: 16px;
+}
+.card .title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+}
+.button:hover {
+  background: #1d4ed8;
+}
+.button.is-active {
+  background: #1e3a8a;
+}
+.button__title {
+  font-size: 1rem;
+}
+
+.badge {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.badge::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #16a34a;
+  transform: translateY(-50%);
+}
+.badge[data-pressed=true] {
+  outline: 2px solid #eb7425;
+}
+
+.layout {
+  display: block;
+}
+@media (min-width: 768px) {
+  .layout {
+    display: flex;
+    gap: 16px;
+  }
+}
+
+.headline {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.page .section .card .title {
+  margin: 0;
+}/*# sourceMappingURL=06_nesting.css.map */

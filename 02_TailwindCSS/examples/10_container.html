@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>10 · container</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!--
+    ##################################################################################################################
+
+                < container : 페이지 폭 제한 >
+
+    - container 는 width: 100% 에 브레이크포인트별 max-width 를 결합한 유틸리티.
+      뷰포트가 넓어질수록 container 자신의 max-width 가 단계적으로 커짐.(내부적으로는 미디어 쿼리 생성)
+
+        뷰포트      container 의 max-width 에 의해 폭이 제한
+        ─────────────────────────────
+        ~639px       제한 없음 (100%)
+        640px~       640px  (sm)
+        768px~       768px  (md)
+        1024px~      1024px (lg)
+        1280px~      1280px (xl)
+        1536px~      1536px (2xl)
+
+    - container + mx-auto 조합의 동작 :
+      container 가 width:100% + max-width 로 "최대 이만큼까지만 넓어진다" 를 제한하고,
+      남는 가로 공간이 생기면 mx-auto( margin-inline: auto )가 그 공간을 양쪽에 똑같이
+      나눠 주어 내용이 화면 가운데에 놓이도록 설정.
+      화면이 max-width 보다 좁으면 남는 공간이 없으므로 mx-auto 는 아무 일도 하지 않고,
+      container 는 그냥 100% 폭을 채움.
+
+    - container 는 Bootstrap 의 .container 와 달리 아래를 자동으로 해주지 않음에 주의.
+      · 가운데 정렬 : mx-auto 를 직접 붙여야 함
+      · 좌우 여백   : px-4, px-6 등 패딩 유틸리티를 직접 붙여야 함
+        ( 내용이 container 의 좌우 끝에 딱 붙어 보이지 않게 하기 위함 )
+      따라서 실전에서는 "container mx-auto px-6" 처럼 세 개를 함께 쓰는 것이 일반적.
+
+    - 주의 : 이 페이지의 바깥 container div 에는 border-x 가 걸려 있어 container 가 차지하는
+             폭이 점선으로 보임.
+             창 너비를 바꿔보면 점선 박스가 640 → 768 → 1024 → 1280 → 1536px 순으로 커지는 것을 확인 가능.
+
+    ##################################################################################################################
+    -->
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <div class="container mx-auto border-x border-dashed border-blue-300 px-6 py-12">
+        <header>
+            <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 10</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">container</h1>
+            <p class="mt-4 text-slate-600">
+                점선 박스가 container 의 실제 폭이다. 창 너비를 바꿔보면 640 / 768 / 1024 / 1280 / 1536px
+                단계에서 점프하는 것을 확인할 수 있다. mx-auto 가 없으면 이 박스는 왼쪽에 붙고,
+                px-6 이 없으면 안쪽 내용이 점선에 바로 붙는다.
+            </p>
+        </header>
+
+        <section class="mt-8 grid gap-4 sm:grid-cols-3">
+            <article class="rounded-xl bg-white p-4 shadow-sm">
+                <h2 class="font-semibold">container</h2>
+                <p class="mt-1 text-sm text-slate-600">max-width 만 정한다. 정렬·여백은 직접 설정해야 한다.</p>
+            </article>
+            <article class="rounded-xl bg-white p-4 shadow-sm">
+                <h2 class="font-semibold">+ mx-auto</h2>
+                <p class="mt-1 text-sm text-slate-600">남는 가로 공간을 양쪽에 나눠 가운데 정렬.</p>
+            </article>
+            <article class="rounded-xl bg-white p-4 shadow-sm">
+                <h2 class="font-semibold">+ px-6</h2>
+                <p class="mt-1 text-sm text-slate-600">내용과 container 경계 사이에 좌우 여백.</p>
+            </article>
+        </section>
+    </div>
+</body>
+
+</html>

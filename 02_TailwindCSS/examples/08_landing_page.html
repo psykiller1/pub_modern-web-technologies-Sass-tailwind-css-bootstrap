@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>08 · Tailwind CSS 랜딩 페이지</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!--
+    ##################################################################################################################
+
+     - 같은 구조 형태의 다른 구현 :
+       01_Sass/examples/13_landing/index.html
+       03_Bootstrap/examples/08_landing_page.html
+
+    ##################################################################################################################
+    -->
+
+    <style type="text/tailwindcss">
+        .card {
+            @apply rounded-2xl border border-slate-200 bg-white p-6;
+        }
+        .card-number {
+            @apply text-sm font-extrabold tracking-widest text-blue-600;
+        }
+        .card-title {
+            @apply mt-3 text-lg font-semibold;
+        }
+        .card-description {
+            @apply mt-2 text-slate-600;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between px-4">
+            <a class="text-base font-extrabold" href="#">Nova Studio</a>
+            <nav class="flex gap-4 text-sm text-slate-600">
+
+                <!-- 
+                        < transition-transform 관련 클래스 사용법 >
+
+                    ┌──────────────────────┬─────────────────────────────────────────────────────────┐
+                    │ 클래스               │ 역할                                                    │
+                    ├──────────────────────┼─────────────────────────────────────────────────────────┤
+                    │ transition           │ 모든 속성을 150ms 로 부드럽게 전환                       │
+                    │ transition-transform │ transform 속성(현재 예시에서는 scale)만 전환 대상에 포함 │
+                    │ duration-<값>        │ 전환 시간 지정 (duration-300 = 300ms)                   │
+                    │ delay-<값>           │ 전환 지연 시간(delay-500)                               │
+                    │ ease-<값>            │ 가속 곡선 (ease-in, ease-out, ease-in-out 등)           │
+                    └──────────────────────┴─────────────────────────────────────────────────────────┘
+
+                    - duration, delay, ease 는 독립적인 유틸리티 클래스이므로 작성 순서에 영향을 받지 않음.
+                    - duration, delay, ease 를 설정하지 않으면, transition 은 150ms, delay 0, ease 는 ease-in-out 으로 기본값이 적용.
+                -->
+                <a class="hover:text-blue-600 hover:scale-150 transition-transform duration-600 delay-500"
+                    href="#features">학습</a>
+                <a class="hover:text-blue-600 hover:scale-150 transition-transform duration-600 delay-500"
+                    href="#signup">소식</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="mx-auto max-w-5xl px-4 py-16">
+            <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">같은 화면을 세 가지 스타일 도구로 만든다
+            </h1>
+            <p class="mt-4 max-w-xl text-lg text-slate-600">Tailwind CSS 는 유틸리티 클래스를 HTML 에 조합해 여백, 색, 열 개수를 정한다.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a class="inline-flex rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
+                    href="#signup">소식 받기</a>
+                <a class="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 font-semibold hover:bg-slate-200"
+                    href="#features">구성 보기</a>
+            </div>
+        </section>
+
+        <section id="features" class="mx-auto grid max-w-5xl gap-4 px-4 pb-16 md:grid-cols-3">
+            <article class="card">
+                <p class="card-number">01</p>
+                <h2 class="card-title">조합</h2>
+                <p class="card-description">여백과 색은 p-6, bg-white, text-blue-600 처럼 클래스 이름으로 읽는다.</p>
+            </article>
+            <article class="card">
+                <p class="card-number">02</p>
+                <h2 class="card-title">반응형</h2>
+                <p class="card-description">기본은 한 열이고 md:grid-cols-3 이 768px 이상에서 세 열을 만든다.</p>
+            </article>
+            <article class="card">
+                <p class="card-number">03</p>
+                <h2 class="card-title">상태</h2>
+                <p class="card-description">버튼과 링크의 hover: 클래스가 포인터 상태의 색을 바꾼다.</p>
+            </article>
+        </section>
+
+        <section id="signup" class="mx-auto max-w-5xl px-4 pb-16">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                <h2 class="text-xl font-semibold">학습 소식</h2>
+                <p class="mt-2 text-slate-600">이 폼은 스타일 확인용이다. 입력값은 서버로 보내지 않는다.</p>
+                <form class="mt-4 flex flex-wrap gap-2">
+                    <label class="sr-only" for="email">이메일</label>
+                    <input id="email" type="email" placeholder="email@example.com"
+                        class="min-w-56 flex-1 rounded-full border border-slate-300 px-4 py-2.5 outline-none focus:border-blue-600">
+                    <button class="rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700"
+                        type="button">등록</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 py-6 text-slate-500">
+        <div class="mx-auto max-w-5xl px-4">Tailwind CSS 예제 08 · Nova Studio</div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+// 학습 순서 12 · abstracts 모음
+//
+// 변수, 함수, 믹스인을 한 네임스페이스로 다시 포워딩.
+// 현재 네임스페이스에는 CSS 규칙이 없으므로, 이 파일을 불러와도 출력되는 스타일은 없음.
+
+@forward "variables";
+@forward "functions";
+@forward "mixins";

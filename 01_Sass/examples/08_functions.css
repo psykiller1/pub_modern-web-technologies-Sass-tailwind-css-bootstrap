@@ -1,0 +1,12 @@
+.panel {
+  padding: 24px;
+  background: rgb(222.3, 231.6, 252);
+  border: 1px solid rgb(167.8, 192.6, 247);
+}
+
+.metrics {
+  margin-top: 12px;
+  color: #0f172a;
+  background: #f8fafc;
+  border-left: 8px solid rgb(19.4285714286, 79.6571428571, 211.7714285714);
+}/*# sourceMappingURL=08_functions.css.map */

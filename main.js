@@ -1,0 +1,2 @@
+import 'bootstrap/dist/css/bootstrap.min.css';      // CSS 파일도 JS 처럼 import 하면 HTML 에 <link> 없이 적용.
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'; // Bootstrap JS 번들(bundle)을 불러와 Modal, Dropdown, Carousel 같은 UI 의 "동작"을 담당.

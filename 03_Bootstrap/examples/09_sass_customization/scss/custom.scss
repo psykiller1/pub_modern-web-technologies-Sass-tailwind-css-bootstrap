@@ -1,0 +1,202 @@
+// ========================================================================================
+//      < Bootstrap Sass 커스터마이징 >
+// 
+// - CDN 또는 미리 빌드된 bootstrap.min.css 대신, Sass 로 Bootstrap CSS 를 직접 조립해
+//   사용자 정의 테마로 컴파일.
+//   현재 파일을 컴파일하면 custom.css 가 생성되고, index.html 은 현재 CSS 를 <link> 로 연결.
+// ========================================================================================
+//
+// [커스터마이징 기법 2가지]
+//   1) Sass 변수 덮어쓰기
+//      - Bootstrap 변수는 전부 !default 로 선언.
+//      - !default : "내가 먼저 값을 주면 그 값을 쓰고, 안 주면 기본값 사용".
+//      - 따라서 variables 를 @import 하기전에 $primary 등을 선언하면
+//        버튼 색, border-radius 등 Bootstrap 전체가 내가 정의한 테마로 변경.
+//
+//   2) Utilities API 맵 확장
+//      - Bootstrap 의 유틸리티 클래스(m-4, text-primary 등)는 $utilities 맵을
+//        읽어서 자동 생성되는데, map.merge 로 항목을 추가하면 .text-shadow-soft 와 같은
+//        커스텀 클래스가 CSS 로 생성.
+//      ※ merge 는 반드시 utilities 가 $utilities 맵을 정의한 이후, utilities/api 가 그 맵을
+//         읽어 CSS 를 출력하기 이전에 해야 함에 주의 .
+//
+// [@use 가 아닌, @import 를 쓰는 이유]
+//   - @use 는 파일을 "통째로 한 번에" 로드하므로, @use "bootstrap/scss/bootstrap" 한 줄이면
+//     variables ~ api 까지 다 컴파일되어, variables 이전에 커스텀 변수를 넣고, api 전에 맵
+//     merge" 같은 중간 개입이 불가능.
+//   - 반면, @import 는 내용을 그 자리에서 이어붙이므로(순서 의존), Bootstrap 내부 순서 사이에
+//     내 코드를 끼워 넣는 등의 커스터마이징이 가능.
+//   - Utilities API 커스터마이징 자체가 이 중간 개입을 요구하므로, @import 가 정석.
+//     ( @use "sass:map" 은 map.merge 같은 Sass 내장 함수를 쓰기 위한 모듈 로드)
+//
+// [반드시 지켜야 하는 @import 순서]
+//   functions : 가장 먼저 로드해야, 모든 scss 가 색상 함수/내부 계산 변수를 사용 가능.
+//   커스텀 변수 선언 : variables 보다 반드시 먼저 선언해야 variables 내의 !default 변수가
+//                     덮어쓰기되고, variables 의 파생 변수가 이 값을 기준으로 계산되므로
+//                     이후 임포트되는 컴포넌트는 해당 변수를 참조하는 컴포넌트만 해당 값을 사용.
+//                    ※ 커스텀 변수 선언을 variables 보다 뒤에 하면, $primary 자체는 바뀌지만
+//                       variables 안의 파생 변수($primary-rgb, $primary-text-emphasis 등)는 이미
+//                       기본값으로 계산된 뒤라 테마가 깨지거나, 컴포넌트나 유틸리티 클래스가 이미
+//                       기본값으로 정의된 값을 참조한 상태가 되므로, CSS 가 적용되지 않을 수 있음에 주의.
+//   variables → variables-dark → maps → mixins → utilities : Bootstrap 내부 의존성 체인.
+//   커스텀 맵 merge : utilities/api 이전에 정의.
+//   컴포넌트들 : 순서 거의 자유, 필요한 것만 선택 가능. ( 번들 경량화를 위해 )
+//   utilities/api : 반드시 마지막에 설정.
+//
+// [요약]
+//   Bootstrap CSS 를 Sass로 수동 재조립하면서, !default 변수로 테마를 바꾸고
+//   $utilities 맵에 항목을 추가해 새 유틸리티 클래스를 생성.
+// ========================================================================================
+
+// Sass 의 map 모듈은 Utilities API 맵에 사용자 항목을 병합할 때 사용.
+@use "sass:map";
+
+// Bootstrap의 색상 함수와 계산을 사용할 수 있도록 가장 먼저 로드.
+@import "../../../../node_modules/bootstrap/scss/functions";
+
+
+// ★ 커스텀 변수를 반드시 이 위치(variables 임포트 전)에 선언해야 하는 이유 ★
+// 1) Bootstrap 변수는 전부 !default로 선언.
+//    이미 값이 있으면 !default 는 무시되므로, 여기서 먼저 값을 주입하면,
+//    variables 파일의 기본값 대신 해당 값이 사용.
+// 2) variables 파일 안에는 $primary-rgb, $primary-text-emphasis 같은
+//    파생 변수가 $primary 를 기반으로 계산.
+//    임포트 이후에 $primary 를 바꾸면, 컴포넌트나 유틸리티 클래스가 이미 기본값으로 정의된
+//    값을 참조한 상태가 되고, 파생 변수 또한 이미 기본값으로 계산된 뒤라 버튼은 그대로 기본
+//    파란색이 적용되고 텍스트와 배경 강조색은 파랑으로 섞이는 깨진 테마로 구현.
+// 3) Sass 는 위에서 아래로 순서대로 실행된다.
+//    컴포넌트/유틸리티 CSS 는 전부 아래쪽 @import 에서 생성되므로,
+//    변수를 그보다 뒤에 선언하면 아무 CSS 에도 반영되지 않음.
+$primary: #6658d3;
+$border-radius: 1rem;
+
+// 설정용 변수와 맵, 믹스인, 기본 유틸리티 정의를 아래와같이 순서대로 임포트. ( Bootstrap 내부 의존성 체인 )
+//   1. variables : Bootstrap 의 모든 변수를 정의
+//   2. variables-dark : 다크 테마를 위한 변수를 정의
+//   3. maps : Bootstrap 의 모든 맵을 정의
+//   4. mixins : Bootstrap 의 모든 믹스인을 정의
+//   5. utilities : Bootstrap 의 모든 유틸리티 클래스를 정의
+@import "../../../../node_modules/bootstrap/scss/variables";
+@import "../../../../node_modules/bootstrap/scss/variables-dark";
+@import "../../../../node_modules/bootstrap/scss/maps";
+@import "../../../../node_modules/bootstrap/scss/mixins";
+@import "../../../../node_modules/bootstrap/scss/utilities";
+
+// $utilities : Bootstrap 이 정의한 Sass 맵 변수로써, display, margin, opacity 등 모든 유틸리티의
+//              스펙(이름·property·values·responsive 여부)을 map-merge 로 채워 넣고, 해당 맵을
+//              실제로 읽어 클래스를 출력하는 것은 맨 아래의 utilities/api 가 담당.
+// 
+// [map.merge 동작 방식]
+//   $utilities: map.merge($utilities, ("text-shadow": (...)));
+//     - 인자1 : 병합 대상  ( 기존 $utilities 맵 )
+//     - 인자2 : 추가할 맵  ( 괄호로 감싼 맵 리터럴, 여기선 "text-shadow" 항목 하나 )
+//   - map.merge 는 원본 맵을 수정하지 않고 "합쳐진 새 맵"을 반환.
+//     따라서 맨 앞의 `$utilities:` 대입이 없으면 결과가 버려져 아무 일도 발생치 않음.
+//     즉, "기존 맵 + 새 항목 = 새 맵을 만들어 $utilities 에 다시 저장"하는 구조.
+//   - ("text-shadow": (...)) 맵 항목의 각 키 의미 :
+//       "text-shadow" : utilities/api가 $utilities 맵을 순회할 때 항목을 식별하는 라벨로써,
+//                       내부적으로 유틸리티를 그룹화/필터링하는 기준이 되기도 하며, 따옴표로
+//                       감싼 문자열인 것이 특징
+//       property : CSS 속성명      →   text-shadow
+//       class    : 클래스 접두사   →   .text-shadow-soft / .text-shadow-strong 생성
+//       values   : 값 맵           →   soft/strong 두 가지 변형 정의
+// 
+// ※ Sass 에서는 맵(map)을 소괄호 () 안에 키: 값 쌍을 쉼표로 나열하여 표현하고,
+//    리스트(list)는 대괄호[] 안에 값을 쉼표로 나열하여 표현.
+//    리스트에 대괄호[]가 아닌, 소괄호() 를 사용하는 경우는 리스트를 표현하는 구분자가 아닌,
+//    값 자체를 묶어 그룹핑하는 목적으로 사용.
+// 
+// - 아래 코드는 자동정렬 시, 코드 가독성 문제로 주석 처리된 상태이므로 실행시 해제하여 사용.
+
+// $utilities: map.merge(
+//         $utilities, (
+//                 "text-shadow": (
+//                         property: text-shadow,
+//                         class: text-shadow,
+//                         values: (
+//                                 soft: 0 0.125rem 0.25rem rgba($black, 0.18),
+//                                 strong: 0 0.25rem 0.5rem rgba($black, 0.28)
+//                         )
+//                 )
+//         )
+// );
+
+// Bootstrap 의 컴포넌트 scss 파일들을 임포트.
+// 아래 전체가 Bootstrap 전체 컴포넌트들이고, 실무에서는 필요한 것만 선별해 import.
+// ( 아래 주석 처리되지 않은 파일은 현재 예제에 필요한 목록만 임포트 )
+@import "../../../../node_modules/bootstrap/scss/root";
+@import "../../../../node_modules/bootstrap/scss/reboot";
+@import "../../../../node_modules/bootstrap/scss/type";
+@import "../../../../node_modules/bootstrap/scss/containers";
+@import "../../../../node_modules/bootstrap/scss/images";
+@import "../../../../node_modules/bootstrap/scss/card";
+@import "../../../../node_modules/bootstrap/scss/buttons";
+@import "../../../../node_modules/bootstrap/scss/transitions";
+// @import "../../../../node_modules/bootstrap/scss/grid";
+// @import "../../../../node_modules/bootstrap/scss/tables";
+// @import "../../../../node_modules/bootstrap/scss/forms";
+// @import "../../../../node_modules/bootstrap/scss/dropdown";
+// @import "../../../../node_modules/bootstrap/scss/button-group";
+// @import "../../../../node_modules/bootstrap/scss/nav";
+// @import "../../../../node_modules/bootstrap/scss/navbar";
+// @import "../../../../node_modules/bootstrap/scss/accordion";
+// @import "../../../../node_modules/bootstrap/scss/breadcrumb";
+// @import "../../../../node_modules/bootstrap/scss/pagination";
+// @import "../../../../node_modules/bootstrap/scss/badge";
+// @import "../../../../node_modules/bootstrap/scss/alert";
+// @import "../../../../node_modules/bootstrap/scss/progress";
+// @import "../../../../node_modules/bootstrap/scss/list-group";
+// @import "../../../../node_modules/bootstrap/scss/close";
+// @import "../../../../node_modules/bootstrap/scss/toasts";
+// @import "../../../../node_modules/bootstrap/scss/modal";
+// @import "../../../../node_modules/bootstrap/scss/tooltip";
+// @import "../../../../node_modules/bootstrap/scss/popover";
+// @import "../../../../node_modules/bootstrap/scss/carousel";
+// @import "../../../../node_modules/bootstrap/scss/spinners";
+// @import "../../../../node_modules/bootstrap/scss/offcanvas";
+// @import "../../../../node_modules/bootstrap/scss/placeholders";
+// @import "../../../../node_modules/bootstrap/scss/helpers";
+
+// [Bootstrap 컴포넌트 scss 역할 ]
+//   root          : CSS 변수(--bs-primary 등) 정의. 컴포넌트/유틸리티가 참조하는 테마 토큰.
+//   reboot        : 브라우저 기본 스타일 리셋 + 기본 타이포/폼 기본값.
+//   type          : h1~h6, p, lead, code 등 텍스트 요소 스타일.
+//   images        : img-fluid, figure 등 이미지 관련.
+//   containers    : .container 반응형 최대 너비 레이아웃.
+//   grid          : .row/.col 기반 12컬럼 그리드 시스템.
+//   tables        : .table 및 테이블 variant.
+//   forms         : 입력폼.(control/select/check/range/input-group/validation)
+//   buttons       : .btn 및 .btn-primary 등 variant/size.
+//   transitions   : hover/focus 등 상태 전환 애니메이션.
+//   dropdown      : .dropdown 토글 메뉴.
+//   button-group   : .btn-group 버튼 묶음.
+//   nav / navbar  : .nav 내비게이션 링크 / .navbar 상단 내비바.
+//   card          : .card 및 card-body/title/text 등.
+//   accordion     : .accordion 접이식 패널.
+//   breadcrumb    : .breadcrumb 경로 표시.
+//   pagination    : .pagination 페이지 번호.
+//   badge         : .badge 라벨/카운터.
+//   alert         : .alert 알림 박스.
+//   progress      : .progress 진행바.
+//   list-group    : .list-group 목록 UI.
+//   close         : .btn-close 닫기 버튼.
+//   toasts        : .toast 알림 팝업.
+//   modal         : .modal 모달 다이얼로그.
+//   tooltip       : .tooltip 말풍선.
+//   popover       : .popover 클릭 팝오버.
+//   carousel      : .carousel 슬라이드.
+//   spinners      : .spinner-border/loading 표시.
+//   offcanvas     : .offcanvas 측면 패널.
+//   placeholders  : %placeholder 선택자 모음(extends용, CSS 직접 출력 적음).
+//   helpers       : colored-links, position, stretched-link, visually-hidden 등 소형 헬퍼 클래스.
+
+// Utilities API 는 반드시 마지막에 불러와야 위에서 추가한 맵 항목을 CSS 로 생성.
+//
+// [utilities vs utilities/api 차이]
+//   utilities      : scss/_utilities.scss 파일. $utilities 맵을 정의.
+//                    display/margin/opacity 등 모든 유틸리티의 이름·값·반응형 여부가
+//                    데이터로 담긴 표를 메모리에 올릴 뿐, 이 시점엔 CSS 클래스가
+//                    하나도 생성되지 않음.
+//   utilities/api  : scss/utilities/_api.scss 파일. 컴파일 시 $utilities 맵을 읽어서
+//                    실제 CSS 를 출력하는 엔진.
+@import "../../../../node_modules/bootstrap/scss/utilities/api";

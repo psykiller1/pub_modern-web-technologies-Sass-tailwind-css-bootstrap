@@ -1,0 +1,353 @@
+@use "sass:color";
+
+// ##################################################################################################################
+//            < 학습 대시보드 스타일 >
+//
+// - 변수를 한 곳에 모아 색과 간격을 관리.
+// - 믹스인으로 카드 표면과 반응형 레이아웃을 재사용.
+//
+// ##################################################################################################################
+
+$ink: #20243a;
+$muted: #777d91;
+$primary: #6658d3;
+$surface: #fff;
+$page: #f6f7fb;
+$line: #eceef4;
+$radius: 18px;
+
+@mixin card {
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $surface;
+    box-shadow: 0 8px 24px rgba(37, 43, 75, .04);
+}
+
+@mixin button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: $primary;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+
+    &:hover {
+        background: color.adjust($primary, $lightness: -8%);
+        transform: translateY(-2px);
+    }
+
+    //        < :focus-visible >
+    // 
+    // :focus 와의 차이:
+    //   :focus          → 포커스될 때 항상 적용 (키보드(Tab) + 마우스 클릭 포함)
+    //   :focus-visible  → 키보드(Tab)로 조작 중일 때만 적용
+    //      → 마우스 클릭 시 불필요한 outline 이 안 뜨고,
+    //        키보드 사용자는 포커스 위치를 확인할 수 있어 접근성 유지
+    &:focus-visible {
+        outline: 3px solid rgba($primary, .35);
+        outline-offset: 3px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+// - scroll-behavior: 스크롤 이동 시의 동작 방식을 지정
+//   - 이 프로퍼티는 보통 html 또는 body 에 적용
+//   - scrollTo() 등의 프로그래밍적 스크롤에 영향을 줌
+//   - 지정 가능한 값:
+//     - auto     → 브라우저 기본 동작 (즉시 점프)
+//     - smooth   → 부드럽게(애니메이션) 스크롤
+//     - instant  → 즉시 스크롤 (auto와 유사하나 명시적)
+//     - (※ smooth 만 사용 권장, 나머지는 기본값과 같음)
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: $page;
+    color: $ink;
+    font: 16px/1.6 system-ui, sans-serif;
+}
+
+// a 요소의 브라우저 기본 스타일이 color: -webkit-link(보통 파란색/보라색)로 지정되어 있기 때문에
+// inherit 사용 부모(nav 의 color: $muted )의 글자색을 그대로 물려받도록 설정.
+a {
+    color: inherit;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    // 위아래 패딩은 18px 고정, 좌우 패딩은 max() 로 두 값 중 큰 것을 선택 :
+    //   - 5vw : 화면이 좁을 때 최소 여백 역할
+    //   - calc((100vw - 1120px) / 2) : .container(width: min(1120px, 90%)) 의 내용 폭과 맞추기 위한
+    //                                  계산으로, 1120px 고정 컨테이너를 뷰포트 중앙 배치 시 좌우 여백
+    padding: 18px max(5vw, calc((100vw - 1120px) / 2));
+    background: $surface;
+    border-bottom: 1px solid $line;
+
+    nav {
+        display: flex;
+        gap: 28px;
+        color: $muted;
+        font-size: .92rem;
+    }
+
+    nav a {
+        text-decoration: none;
+
+        &:hover {
+            color: $primary;
+        }
+    }
+}
+
+.brand {
+    font-size: 1.3rem;
+    font-weight: 850;
+    text-decoration: none;
+    letter-spacing: -.05em;
+
+    span {
+        color: $primary;
+    }
+}
+
+// place-items: grid 컨테이너 안 아이템의 가로·세로 정렬을 한 번에 지정하는 축약 프로퍼티
+//   - place-items: <align-items> <justify-items>
+//   - 값이 하나면 두 축 모두 같은 값 적용
+.profile {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eeeaff;
+    color: $primary;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.welcome {
+    padding: 54px 0 28px;
+
+    h1 {
+        margin: 6px 0;
+        font-size: clamp(1.7rem, 4vw, 2.45rem);
+        letter-spacing: -.05em;
+    }
+
+    >p:last-child {
+        margin: 0;
+        color: $muted;
+    }
+}
+
+.eyebrow {
+    margin: 0;
+    color: $primary;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    article {
+        @include card;
+        display: grid;
+        gap: 3px;
+        padding: 20px 24px;
+    }
+
+    span,
+    small {
+        color: $muted;
+    }
+
+    strong {
+        font-size: 1.65rem;
+    }
+
+    small {
+        font-size: .78rem;
+    }
+}
+
+.courses {
+    padding: 48px 0 28px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+
+    h2 {
+        margin: 2px 0 0;
+        font-size: 1.45rem;
+        letter-spacing: -.04em;
+    }
+
+    >a {
+        color: $primary;
+        font-size: .88rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.course-card {
+    @include card;
+    padding: 22px;
+
+    h3 {
+        margin: 5px 0 2px;
+        font-size: 1.12rem;
+    }
+
+    >p:not(.tag) {
+        margin: 0 0 18px;
+        color: $muted;
+        font-size: .85rem;
+    }
+}
+
+.course-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    font-weight: 850;
+}
+
+.violet {
+    color: #6658d3;
+    background: #eeeaff;
+}
+
+.mint {
+    color: #167c66;
+    background: #e0f6ef;
+}
+
+.peach {
+    color: #b86438;
+    background: #fff0e6;
+}
+
+.tag {
+    margin: 18px 0 0;
+    color: $muted;
+    font-size: .67rem;
+    font-weight: 750;
+    letter-spacing: .06em;
+}
+
+.progress {
+    height: 6px;
+    overflow: hidden;
+    margin: 0 0 18px;
+    border-radius: 10px;
+    background: #eeeef4;
+
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: $primary;
+    }
+}
+
+.button {
+    @include button;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: .84rem;
+}
+
+.tip {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 6px 0 48px;
+    padding: 15px 19px;
+    border: 1px solid #e5e0ff;
+    border-radius: 14px;
+    background: #f0edff;
+    color: #51459c;
+
+    span {
+        font-size: 1.35rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: .9rem;
+    }
+
+    strong {
+        margin-right: 8px;
+    }
+}
+
+footer {
+    padding: 22px;
+    border-top: 1px solid $line;
+    color: $muted;
+    text-align: center;
+    font-size: .8rem;
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        padding: 14px 5%;
+
+        nav {
+            gap: 14px;
+            font-size: .82rem;
+        }
+    }
+
+    .summary,
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary article {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    .summary small {
+        grid-column: 1 / -1;
+    }
+
+    .courses {
+        padding-top: 36px;
+    }
+}

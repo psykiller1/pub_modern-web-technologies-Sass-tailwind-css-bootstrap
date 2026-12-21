@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>04 · Flexbox 와 Grid</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!--
+    ##################################################################################################################
+
+                < Flexbox 와 Grid >
+
+     - flex                 : display: flex
+     - inline-flex          : 내용 너비의 flex
+     - flex-col / flex-row  : 주축 방향
+     - items-center         : 교차축 가운데 정렬
+     - justify-between      : 주축 양쪽 끝 정렬
+     - gap-4                : 자식 사이 간격
+     - flex-1               : 남는 너비를 나눠 가짐
+     - grid                 : display: grid
+     - grid-cols-3          : 3개의 같은 너비 열
+     - col-span-2           : 두 열을 차지
+
+    ##################################################################################################################
+
+    - mx-auto 에 의해 설정되는 margin-inline 또한 논리속성으로 좌우 방향을 직접 지정하는 대신 글쓰기 방향 따름.
+    -->
+    <main class="mx-auto max-w-3xl space-y-12 px-6 py-12">
+        <header>
+            <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 04</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">Flexbox 와 Grid</h1>
+        </header>
+
+        <section class="space-y-3">
+            <h2 class="text-lg font-semibold">Flexbox</h2>
+            
+            
+            <!--
+                < Flexbox >
+    
+                - 헤더 막대 : 로고와 링크를 양 끝으로 배치.
+                
+                ##############################################################################################################
+                
+                - shadow-sm : 지정한 요소에 얕고 은은한 그림자(box-shadow)를 추가.
+                              배경(bg-white)과 함께 쓰면 카드나 헤더가 배경 위로 살짝 떠 보이는 효과.
+                              sm < DEFAULT < md < lg < xl < 2xl 순으로 그림자가 점점 커지며, 그림자가
+                              필요 없으면 shadow-none 으로 제거.
+                
+            -->
+            <div class="flex items-center justify-between rounded-xl bg-white px-4 py-3 shadow-sm">
+                <p class="font-bold">Nova</p>
+                <div class="flex gap-4 text-sm text-slate-600">
+                    <a href="#" class="hover:text-blue-600">학습</a>
+                    <a href="#" class="hover:text-blue-600">예시</a>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <div class="flex-1 rounded-lg bg-blue-600 py-6 text-center text-sm font-semibold text-white">flex-1</div>
+                <div class="flex-1 rounded-lg bg-blue-800 py-6 text-center text-sm font-semibold text-white">flex-1</div>
+            </div>
+        </section>
+
+        <!--
+            < Grid >
+
+            - md:grid-cols-3 : 768px 부터 세 열로 구성. ( 03_color_spacing_type.html 파일 sm: 접두사 부분 참조 )
+            - col-span-2 : 두 열 병합 - grid-column: span 2
+        -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-semibold">Grid</h2>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                <article class="rounded-xl bg-white p-4 shadow-sm md:col-span-2">
+                    <h3 class="font-semibold">넓은 칸</h3>
+                    <p class="mt-1 text-sm text-slate-600">md 이상에서 col-span-2</p>
+                </article>
+                <article class="rounded-xl bg-white p-4 shadow-sm">
+                    <h3 class="font-semibold">좁은 칸</h3>
+                    <p class="mt-1 text-sm text-slate-600">한 열</p>
+                </article>
+                <article class="rounded-xl bg-slate-200 p-4">1</article>
+                <article class="rounded-xl bg-slate-200 p-4">2</article>
+                <article class="rounded-xl bg-slate-200 p-4">3</article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

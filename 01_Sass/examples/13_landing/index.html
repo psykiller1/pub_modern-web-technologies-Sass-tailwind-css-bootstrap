@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>13 · Sass 랜딩 페이지</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!--
+        학습 순서 13 · Sass 로 만든 Nova Studio 화면.
+
+        같은 문구의 화면 :
+            - 02_TailwindCSS/examples/08_landing_page.html
+            - 03_Bootstrap/examples/08_landing_page.html
+    -->
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="#">Nova Studio</a>
+            <nav>
+                <a href="#features">학습</a>
+                <a href="#signup">소식</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <h1>같은 화면을 세 가지 스타일 도구로 만든다</h1>
+                <p>Sass 는 변수와 믹스인으로 스타일 시트를 나누고, 컴파일된 CSS 를 이 문서에 연결한다.</p>
+                <a class="button" href="#signup">소식 받기</a>
+                <a class="button-quiet" href="#features">구성 보기</a>
+            </div>
+        </section>
+
+        <section class="wrap grid" id="features">
+            <article class="card step-01">
+                <h2>구조화</h2>
+                <p>색과 간격을 변수로 두고, 버튼 선언은 믹스인으로 모은다.</p>
+            </article>
+            <article class="card step-02">
+                <h2>컴파일</h2>
+                <p>브라우저는 styles.scss 가 아니라 styles.css 를 읽는다.</p>
+            </article>
+            <article class="card step-03">
+                <h2>재사용</h2>
+                <p>카드 표면은 %surface 자리표시자를 확장해 한 규칙으로 합친다.</p>
+            </article>
+        </section>
+
+        <section class="wrap" id="signup">
+            <div class="signup">
+                <h2>학습 소식</h2>
+                <p>이 폼은 스타일 확인용이다. 입력값은 서버로 보내지 않는다.</p>
+                <form>
+                    <label class="visually-hidden" for="email">이메일</label>
+                    <input id="email" type="email" placeholder="email@example.com" autocomplete="email">
+                    <button class="button" type="button">등록</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">Sass 예제 13 · Nova Studio</div>
+    </footer>
+</body>
+
+</html>

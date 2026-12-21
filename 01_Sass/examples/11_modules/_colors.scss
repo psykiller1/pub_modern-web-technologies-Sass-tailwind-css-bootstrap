@@ -1,0 +1,17 @@
+// 학습 순서 11 · Sass · 모듈 파셜 : 색
+//
+// 이 파일은 11_modules/main.scss 와 configure.scss 가 불러옴.
+// 파일 이름이 _ 로 시작하면 파셜(partial)이며, 파셜은 단독 출력(컴파일) 파일이 되지 않음.
+//
+// ※ _ 나 - 로 시작하는 멤버는 비공개 처리되어, 해당 멤버를 선언한 모듈 파일 내부에서만 접근 가능.
+
+$primary: #2563eb !default;
+$surface: #f8fafc !default;
+$ink: #0f172a !default;
+$on-primary: #fff !default;
+
+$-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+
+@mixin elevated {
+    box-shadow: $-shadow;
+}

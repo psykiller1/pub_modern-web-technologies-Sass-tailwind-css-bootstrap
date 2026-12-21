@@ -1,0 +1,121 @@
+// 학습 순서 08 · Sass · 함수 (Functions)
+//
+// 컴파일 :
+//   npx sass 08_functions.scss 08_functions.css
+
+// Sass 내장 모듈 임포트.
+//
+// - @use : Sass 파일이나 내장 모듈(sass:...)을 불러와 사용하는 키워드.
+//   - @use 는 예전의 @import 를 대체한 방식이며, 현재는 @use 를 사용.
+//   - 아래처럼 "sass:color" 를 @use 하면 color.mix(), color.scale() 처럼 모듈명.함수명() 과 같이 호출.
+@use "sass:color"; // 색상 조작 모듈
+@use "sass:list"; // 리스트 조작 모듈
+@use "sass:map"; // 맵 조작 모듈
+@use "sass:math"; // 수치 연산 모듈
+
+// ##################################################################################################################
+//
+//            < 함수의 주요 기능 >
+//
+// - @use "sass:모듈명" : Sass 내장 모듈에서 필요한 모듈을 임포트.
+//   - 내장 모듈 함수는 모듈명.함수(...) 형태로 호출.
+//   - sass:math : math.div(), math.clamp() 같은 수치 함수
+//   - sass:color : color.adjust(), color.scale(), color.mix()
+//   - sass:list : list.nth(), list.length(), list.append()
+//   - sass:map : map.get(), map.keys(), map.merge()
+//
+// - @function 이름($인자) { @return 값; }  : 값을 계산해 반환하는 사용자 정의 함수.
+//   - @function : 함수를 정의할 때 사용하는 키워드
+//   - $인자 : 함수에 전달되는 입력값
+//   - @return : 함수의 결과를 반환하는 키워드
+//   - 함수 호출 : 속성의 값 자리에서 호출. color: tint($primary, 20%);
+//
+// - 함수는 값을 반환하고, 선언 블록을 펼치지 않음.
+// - 선언 블록이 필요하면 07_mixins.scss 의 믹스인을 사용.
+//
+// ##################################################################################################################
+
+//            < 사용자 정의 함수 >
+
+@function space($step) {
+    @return 8px * $step;
+}
+
+// - color.mix($color1, $color2, $weight) :
+//   - 두 색을 비율로 섞은 새 색을 반환하는 sass:color 모듈의 함수.
+//   - $color1, $color2 : 섞을 두 색. 첫 번째 인자 색이 기본이 되는 색.
+//   - $weight : 첫 번째 인자 색의 비율(%). 기본값 50%.
+//     - 100% → $color1 100% (두 번째 색 없음)
+//     - 0%   → $color2 100%
+//     - 50%  → 두 색을 반반
+// 
+//   - 아래 예시 : color.mix(#fff, $base, $amount)
+//     - $amount=85% → 흰색이 85%, $base가 15%
+//     - $amount=60% → 흰색이 60%, $base가 40%
+
+@function tint($base, $amount) {
+    @return color.mix(#fff, $base, $amount);
+}
+
+$primary: #2563eb;
+
+.panel {
+    padding: space(3);
+    background: tint($primary, 85%);
+    border: 1px solid tint($primary, 60%);
+}
+
+// ##################################################################################################################
+
+//            < Sass 의 자료형과 모듈 함수 >
+
+//            < Sass list >
+//
+// - Sass list 는 값들을 순서대로 나열한 자료형이고, sass:list 는 Sass list 를 다루는 내장 모듈.
+// - Sass list 는 쉼표(,)로 값을 나열하거나, 대괄호[]로 감싸 작성.
+// - 나열한 각 값은 순서대로 1번부터 인덱싱 부여.
+// - list.nth($list, $n) 은 리스트($list)에서 $n 번째 값을 반환.
+// - 쉼표가 하나면 list.length() 는 1 을 반환.
+$gaps: 8px, 16px, 24px;
+
+//            < Sass map >
+// 
+// - Sass map 은 키와 값의 쌍을 저장하는 자료형이고, sass:map 은 Sass map 을 다루는 내장 모듈.
+// - Sass map 은 아래와같이 소괄호() 안에 키: 값 쌍으로 작성.
+$theme: (
+    "surface": #f8fafc,
+    "ink": #0f172a,
+);
+
+// - math.div($number1, $number2) :
+//   - 두 수를 나눈 결과를 반환하는 sass:math 모듈의 함수.
+//   - $number1 : 나눠지는 수(피제수)
+//   - $number2 : 나누는 수(제수)
+//   - 최신 Dart Sass 에서 / 기호는 나눗셈이 아니므로 math.div 를 사용.
+//   - 아래 예시 : math.div(24px, 2) → 12px
+// 
+// - map.get($map, $key) :
+//   - Sass map 에서 키에 대응하는 값을 반환하는 sass:map 모듈의 함수.
+//   - $map : 조회할 Sass map
+//   - $key : 찾을 키 (문자열, 숫자 등 가능)
+//   - 키가 없으면 null 을 반환. 아래 예시 : map.get($theme, "ink") → #0f172a
+//
+// - list.nth($list, $n) :
+//   - Sass list 의 $n 번째 값을 반환하는 sass:list 모듈의 함수.
+//   - $list : 조회할 Sass list
+//   - $n : 위치. 1부터 시작.
+//   - 아래 예시 : list.nth($gaps, 1) → 8px
+//
+// - list.length($list) : 리스트의 항목 수 반환.
+// 
+// - color.scale($color, $red, $green, $blue, $hue, $saturation, $lightness, $alpha) :
+//   - 색의 채널을 비율로 조정한 새 색을 반환하는 sass:color 모듈의 함수.
+//   - 인자는 전부 선택사항이며, 지정한 채널만 비율로 조정.
+//   - 아래 예시 : color.scale($primary, $lightness: -15%)
+//     - 파랑색의 명도(lightness)를 15% 낮춘 어두운 파랑 반환.
+.metrics {
+    margin-top: math.div(24px, 2);
+    color: map.get($theme, "ink");
+    background: map.get($theme, "surface");
+    border-left: list.nth($gaps, 1) solid color.scale($primary, $lightness: -15%);
+}

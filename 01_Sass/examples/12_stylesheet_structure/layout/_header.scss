@@ -1,0 +1,18 @@
+// 학습 순서 12 · layout · 헤더
+
+@use "../abstracts" as a;
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: a.space(2) a.space(3);
+    background: a.$paper;
+    border-bottom: 1px solid a.$line;
+
+    .brand {
+        font-weight: 700;
+        color: a.$ink;
+        text-decoration: none;
+    }
+}

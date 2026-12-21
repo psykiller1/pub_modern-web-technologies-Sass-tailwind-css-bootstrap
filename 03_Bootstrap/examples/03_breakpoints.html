@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>03 · Breakpoints</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-body-tertiary">
+    <!--
+                < Display 유틸리티 >
+
+    - 규칙은 d-{화면_접두사}-{값}
+
+        클래스          효과
+        d-none          display: none     (숨김)
+        d-block         display: block    (일반 블록)
+        d-inline        display: inline   (인라인)
+        d-inline-block  display: inline-block
+        d-flex          display: flex     (Flexbox)
+        d-grid          display: grid     (그리드)
+
+    - 화면 접두사를 붙이면 그 크기 이상에서만 적용:
+      d-none d-md-block : md 미만 숨김, md 이상 표시
+      d-md-none         : md 이상 숨김 (모바일에서만 보임)
+      반응형 네비게이션(햄버거 ↔ 가로 메뉴)에서 자주 사용
+
+    ##################################################################################################################
+
+                < Flex-direction >
+
+    - 부모에 d-flex 가 있어야 동작.
+    - 규칙은 flex-{화면_접두사}-{방향}
+
+        클래스              효과
+        flex-row            가로 (기본값)
+        flex-row-reverse    가로 역순
+        flex-column         세로
+        flex-column-reverse 세로 역순
+
+    - 예: <div class="d-flex flex-column">              → 세로로 쌓기
+          <div class="d-flex flex-column flex-md-row">  → 모바일: 세로, md 이상: 가로
+
+    - 관련 유틸리티 :
+      flex-wrap, flex-nowrap, flex-wrap-reverse                → 줄 바꿈
+      justify-content-{start|center|end|between|around|evenly} → 주축 방향 요소들 정렬
+      align-items-{start|center|end|baseline|stretch}          → 교차축 방향 요소들 정렬
+      align-self-*, order-*                                    → 개별 아이템 정렬/순서
+
+    ##################################################################################################################
+
+                < Text 정렬 (text-*) >
+
+    - text-align 을 지정하는 유틸리티.
+
+        클래스        효과 (LTR 기준)
+        text-start    왼쪽 정렬   (Bootstrap 4 의 text-left)
+        text-center   가운데 정렬
+        text-end      오른쪽 정렬 (Bootstrap 4 의 text-right)
+
+    - start/end 를 쓰는 이유 : RTL(오른쪽→왼쪽 언어) 지원.
+      LTR(한/영)이면 start=왼쪽, RTL(아랍/히브리)이면 start=오른쪽.
+      같은 이유로 ms-*/me-*(margin), ps-*/pe-*(padding), start-0/end-0(position) 도 물리 방향(left/right) 대신 논리 방향을 사용.
+
+    - 화면 접두사로 반응형 가능. 예: text-center text-md-start
+      → 모든 화면 가운데, md(768px) 이상에서 왼쪽.
+
+    ##################################################################################################################
+
+                < Breakpoints >
+
+    - 기본(xs) : 576px 미만. md 접두사 없는 col-, d-클래스
+    - sm       : 576px 이상
+    - md       : 768px 이상
+    - lg       : 992px 이상
+    - xl       : 1200px 이상
+    - xxl      : 1400px 이상
+
+    - col-12 col-md-6 col-lg-4 : 좁은 화면은 한 줄, md 는 절반, lg 는 12 그리드 중 4칸을 차지함으로써 1/3 크기로 배치.
+                                col-12 는 width: 100% 이라 항상 한 줄을 통째로 차지하는 반면, col 은
+                                flex: 1 0 0% (grow 1, shrink 0, basis 0) 이라 남는 공간을 다른 col 과 나눠 가짐.
+    - d-none d-md-block        : md 미만에서 숨기고 md 이상에서 표시
+    - d-md-none                : md 이상에서 숨김
+    - text-center text-md-start: md 이상에서 왼쪽 정렬
+
+    - 접두사 없는 클래스가 기본이고, 더 넓은 화면의 클래스가 그 이상을 덮음.
+    -->
+    <main class="container py-5">
+        <p class="text-primary fw-semibold small text-uppercase">학습 순서 03</p>
+        <h1 class="h2 text-center text-md-start">Breakpoint 와 반응형 배치</h1>
+        <p class="text-secondary text-center text-md-start">창을 576px, 768px, 992px 전후로 바꿔 열 개수와 안내 문장을 확인한다.</p>
+
+        <!--
+            < Alert >
+
+            - 성공/경고/오류 등 피드백 메시지를 보여주는 컴포넌트.
+              기본 구조: <div class="alert alert-{색상}" role="alert">메시지</div>
+
+                클래스            용도 (배경색)
+                alert-primary     주요 정보        (파랑)
+                alert-secondary   보조 정보        (회색)
+                alert-success     성공             (초록)
+                alert-danger      위험/오류        (빨강)
+                alert-warning     경고             (노랑)
+                alert-info        정보             (하늘)
+                alert-light       밝은 배경        (밝은 회색)
+                alert-dark        어두운 배경      (검정)
+
+            - role="status" : 스크린 리더에게 상태 메시지임을 알림.
+            -->
+        <p class="alert alert-warning d-md-none mt-4" role="status">768px 미만에서만 보이는 안내</p>
+        <p class="alert alert-success d-none d-md-block mt-4" role="status">768px 이상에서만 보이는 안내</p>
+
+        <div class="row g-3 mt-2">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="p-3 bg-white border rounded h-100">
+                    <h2 class="h5">기본 한 줄</h2>
+                    <p class="mb-0 text-secondary">col-12 가 좁은 화면의 전체 너비이다.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="p-3 bg-white border rounded h-100">
+                    <h2 class="h5">md 절반</h2>
+                    <p class="mb-0 text-secondary">768px 부터 두 칸이 한 줄에 놓인다.</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="p-3 bg-primary text-white rounded h-100">
+                    <h2 class="h5">lg 세 번째 열</h2>
+                    <p class="mb-0">992px 부터 세 열이 된다. 그 미만에서는 다음 줄이다.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

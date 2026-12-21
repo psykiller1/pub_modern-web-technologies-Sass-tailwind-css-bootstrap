@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>06 · 상태 스타일</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!--
+    ##################################################################################################################
+
+                < 상태 변형 : Variant >
+
+     - hover:            : 포인터가 요소 위에 있을 때
+     - focus:            : 키보드나 마우스 클릭으로 초점을 받았을 때
+     - focus-visible:    : 키보드만으로 초점 표시가 필요할 때
+     - active:           : 마우스 클릭으로 누르고 있는 동안
+     - disabled:         : 비활성 요소. disabled 속성이 있을 때
+     - group-hover:      : 부모가 class="group" 이고, 그 부모 위에 포인터가 있을 때 그 자식에 적용
+     - peer-checked:     : 앞선 형제가 class="peer" 이고 체크되었을 때
+
+     - 관례상 상태 접두사는 반응형 접두사 뒤에 명시.  -  md:hover:bg-blue-700 
+
+    ##################################################################################################################
+    -->
+    <main class="mx-auto max-w-3xl space-y-10 px-6 py-12">
+        <header>
+            <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 06</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">Hover, Focus 와 그 밖의 상태</h1>
+        </header>
+
+        <!--
+                < outline 유틸리티 : 포커스 링 만들기 >
+
+            클래스                         | 설정하는 CSS                                           | 설명
+            -------------------------------|--------------------------------------------------------|----------------------------------
+            outline                        | outline-style: solid                                   | 외곽선 스타일을 실선으로
+            outline-dashed/dotted/double   | outline-style                                          | 점선, 점선(도트), 이중선 스타일
+            outline-none                   | outline-style: none                                    | 외곽선 제거
+            outline-hidden                 | outline: 2px solid transparent; outline-offset: 2px    | Windows 고대비 모드에서만 보이는 숨김 링
+            outline-<숫자>                 | outline-width                                          | 두께. 예: outline-2 = 2px
+            outline-<색상>                 | outline-color                                          | 색상. 예: outline-blue-600
+            outline-offset-<숫자>          | outline-offset                                         | 외곽선과 요소 사이 간격.
+                                                                                                      음수 지정은 -outline-offset-<숫자> 과 같이
+                                                                                                      클래스 앞에 마이너스(-)를 붙여서 사용
+            
+            - 위 4개(outline + outline-2 + outline-color + outline-offset)는 역할이 다르므로
+              focus-visible: 을 각각 붙여 함께 사용.
+            - focus-visible:outline 은 브라우저 기본 포커스 링(auto)에 의존하게 되어
+              모양이 환경마다 달라질 수 있으므로 solid 명시를 권장.
+
+            ##################################################################################################################
+
+                        < 개별 변형 프로퍼티 : translate / rotate / scale >
+
+            - CSS Transforms Level 2 에서 transform 의 translate(), rotate(), scale() 함수를
+              독립 프로퍼티로 분리한 속성으로써, transform 보다 우선 적용.
+            - 적용 순서 : translate → rotate → scale → transform
+            - Tailwind v4 부터 scale-95, rotate-45, translate-x-4 등이 transform 이 아닌
+              이 독립 프로퍼티를 생성하므로 scale 과 rotate 를 함께 써도 덮어쓰지 않음.
+
+                프로퍼티  | CSS 사용 형식                | Tailwind 클래스 예시
+                ----------|-----------------------------|----------------------------------
+                translate | translate: 10px 20px;       | translate-[10px_20px]  (x, y 한번에)
+                          | translate: 1rem 0;          | translate-x-4   (x 축만)
+                          | translate: 0 2rem;          | translate-y-8   (y 축만)
+                          | translate: 50% 0;           | translate-x-1/2 (자기 너비의 50%)
+                rotate    | rotate: 45deg;              | rotate-45
+                          | rotate: -12deg;             | -rotate-12      (음수는 - 접두사)
+                scale     | scale: 0.95;                | scale-95        (x, y 동일 배율)
+                          | scale: 1.5 0.8;             | scale-x-150 scale-y-80  (축별 배율)
+            
+            - translate-x-1/2 : 수평 방향으로 요소 너비의 1/2 만큼 이동함을 의미하는 것으로써,
+              요소크기만큼 이동시에는 분수표기 방식 이용.
+            - 임의 값(임의 단위)으로 한 번에 지정 : translate-[50px_100px] 과 같이 _로 구분하여 x, y 각각 지정 가능.
+            - 음수는 클래스 앞에 - 를 붙여 사용 : -translate-x-4, -rotate-12
+
+            ##################################################################################################################
+
+                        < opacity 유틸리티 : 투명도 조절 >
+
+                클래스         | 설정하는 CSS         | 설명
+                ---------------|----------------------|----------------------------------
+                opacity-0      | opacity: 0           | 완전 투명. 보이지 않지만 자리는 차지
+                opacity-5~95   | opacity: 0.05 ~ 0.95 | opacity-50 = 50%
+                opacity-100    | opacity: 1           | 완전 불투명(기본값)
+
+            - 배경색에 대한 투명도는 / 뒤에 숫자로 지정 가능      : 예) bg-blue-600/50 (50% 투명 파랑)
+            - 텍스트 색상에 대한 투명도는 / 뒤에 숫자로 지정 가능 : 예) text-blue-600/50 (50% 투명 파랑 텍스트)
+            - 테두리 색상에 대한 투명도는 / 뒤에 숫자로 지정 가능 : 예) border-blue-600/50 (50% 투명 파랑 테두리)
+
+            ##################################################################################################################
+
+                        < cursor 유틸리티 : 포인터 모양 지정 >
+
+                클래스             | CSS cursor 속성의 값 | 용도
+                -------------------|----------------------|----------------------------------
+                cursor-pointer     | pointer              | 클릭 가능. 손가락 모양
+                cursor-not-allowed | not-allowed          | 비활성/불가. 원에 사선
+                cursor-wait        | wait                 | 처리 중. 모래시계
+                cursor-progress    | progress             | 백그라운드 처리 중. 화살표 + 모래시계
+                cursor-text        | text                 | 텍스트 선택 가능. I 자 형태의 텍스트 입력 커서의 모양
+                cursor-move        | move                 | 4방향 이동 가능
+                cursor-grab        | grab                 | 잡을 수 있음(드래그 전)
+                cursor-grabbing    | grabbing             | 잡고 있는 중
+                cursor-help        | help                 | 도움말. 물음표 + 화살표
+                cursor-zoom-in/out | zoom-in / zoom-out   | 확대/축소 가능
+                cursor-none        | none                 | 커서 숨김(주의: 사용성 저하)
+                cursor-default     | default              | 브라우저 별 기본 커서(화살표)
+                cursor-auto        | auto                 | 브라우저가 요소에 맞추어 커서를 결정(화살표)
+
+            ##################################################################################################################
+
+                < 버튼 상태>
+                
+            - hover:bg-blue-700 -> 포인터를 올리면 배경이 어두워지도록 설정.
+            - focus-visible:outline -> 키보드(탭)로 이동하면 외곽선이 보이도록 설정.
+            - active:scale-95 -> 포인터로 누르는 동안 살짝 줄어들도록 설정.
+            - disabled:opacity-50, disabled:cursor-not-allowed -> disabled 속성이 있을 때만 적용.
+              클릭/포커스 차단은 disabled 속성 자체가 담당하고, variant 는 보이는 스타일만 담당.
+        -->
+        <section class="flex flex-wrap gap-3">
+            <button class="
+                rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white 
+                hover:bg-blue-700 
+                focus-visible:outline 
+                focus-visible:outline-offset-5 
+                focus-visible:outline-yellow-400 
+                active:scale-95" type="button">포인터를 올려 보세요</button>
+            <button
+                class="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                type="button" disabled>비활성</button>
+        </section>
+
+        <!--
+                    < group : 부모 요소의 상태에 자식이 반응 >
+
+            - 역할 : "이 요소가 그룹의 기준점"이라고 표시하는 마커 클래스로써, 단독으로는 아무 스타일도 적용하지 않음.
+            - 사용법 :
+                1) 그룹이 될 요소(부모)에 class="group" 을 추가.
+                2) 상태에 반응할 자손 요소에 group-<상태>:<유틸리티> 를 추가.
+                    예) group-hover:text-blue-700 -> 부모 .group 위에 포인터가 있으면 자식 요소에 적용.
+            - 동작 : 부모에 :hover 같은 상태가 생기면 group-hover: 를 지정한 그 안의 모든 자손이 반응.
+                    자식 자신에 hover: 를 쓰는 것과 달리, 카드 어디를 호버해도 반응.
+            - 사용 가능한 상태 : group-hover, group-focus, group-focus-visible, group-active, group-disabled 등.
+            - 이름 지정 : 여러 그룹이 섞이면(중첩되면) 이를 식별하기 위해 부모에 group/sidebar 처럼
+                        "group/세부그룹명" 형태로 이름을 붙이고, 자식에 group-hover/sidebar:text-blue-700 처럼 지정.
+        -->
+        <a class="group block rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-300" href="#peer">
+            <h2 class="font-semibold group-hover:text-blue-700">카드 위에 포인터를 올리면 제목 색이 바뀐다</h2>
+            <p class="mt-2 text-sm text-slate-600">group 은 부모, group-hover 는 자식에 둔다.</p>
+        </a>
+
+        <!--
+                    < peer : 앞선 형제 요소의 상태에 뒤 형제가 반응 >
+
+            - 역할 : "이 요소가 peer 기준점"이라고 표시하는 마커 클래스로써, 단독으로는 아무 스타일도 적용하지 않음.
+            - 사용법 :
+                1) 기준이 될 요소(input)에 class="peer" 을 추가.
+                2) 그 "바로 다음 형제들" 에 peer-<상태>:<유틸리티> 를 추가.
+                예) peer-checked:bg-blue-600 -> peer 가 체크되면 적용.
+            - 동작 : CSS 형제 선택자(~) 기반이라 peer 요소보다 "뒤에 오는" 형제만 반응.
+                    peer 보다 앞에 있거나 형제가 아닌 요소(자식 등)에는 적용되지 않음.
+            - 사용 가능한 상태 : peer-checked, peer-focus, peer-focus-visible, peer-disabled, peer-required 등.
+            - 이름 지정 : peer/sidebar 처럼 이름을 붙여 peer-checked/sidebar:... 로 지정.
+            - 이 예제 :  input 은 sr-only 로 숨기고, input.peer 가 체크되면 뒤의 span 두 개(막대, 텍스트)가 반응.
+
+            ##################################################################################################################
+
+                < sr-only : 시각적으로만 숨기는 유틸리티 >
+
+            - 목적 : 화면에는 안 보이지만 스크린 리더(보조 기술)에는 읽히는 요소.
+            - 방식 : 요소를 1px x 1px 로 줄이고 clip-path 로 절삭해 시각적으로 숨김.
+                     display:none 과 달리 접근성 트리에는 남아 포커스/이벤트도 정상 동작.
+            - 용도 : 커스텀 체크박스/스위치의 원본 input 숨기기, 스킵 링크, 아이콘 전용 버튼의 대체 텍스트 등.
+            - 유사 패턴 : Sass 예제(01_Sass\examples\13_landing\styles.scss의 .visually-hidden 과 같은 목적.
+                        Tailwind sr-only 는 최신 clip-path: inset(50%) 방식 사용.
+            - not-sr-only : sr-only 의 반대. 반응형에서 시각적 숨김을 해제하고 표시 상태로 만듦.
+
+            ##################################################################################################################
+
+            - sr-only 는 화면에는 보이지 않는데, 어떻게 체크가 되는지 의아할 수도 있지만, 시각적으로 숨겨져
+              있을뿐 DOM 상에는 1픽셀짜리 투명 요소로 그대로 존재.
+              따라서 시각적으로는 해당 자리에 span 요소가 있는 것처럼 보이지만, 실제로는 클릭 등 사용자 상호작용이 가능.
+              따라서 실제 상태는 숨겨진 input 이 관리하고, 보이는 span 은 그 상태를 CSS 로 "그려내는" 것.
+              즉, span 모양 자체는 그냥 장식이고, 진짜 체크박스는 보이지 않는 1px input 이 담당.
+        -->
+        <div id="peer" class="rounded-xl bg-white p-5">
+            <label class="flex items-center gap-3">
+                <input class="peer sr-only" type="checkbox">
+                <span class="h-6 w-11 rounded-full bg-slate-300 peer-checked:bg-blue-600"></span>
+                <span class="text-sm peer-checked:font-semibold">체크하면 막대 색과 글자 굵기가 바뀐다</span>
+            </label>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+// 학습 순서 11 · Sass · 모듈 파셜 : 구성요소
+//
+// @use "colors" 는 같은 폴더의 _colors.scss 를 임포트.
+// as 구문을 이용해 네임스페이스 대신에 as 뒤의 별칭을 통해 멤버에 접근.
+
+@use "colors" as c;
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: c.$primary;
+    color: c.$on-primary;
+    @include c.elevated;
+}

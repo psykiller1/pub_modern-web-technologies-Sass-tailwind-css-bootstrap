@@ -1,0 +1,73 @@
+@use "sass:map";
+
+@import "pkg:bootstrap/scss/functions";
+
+$primary: #6658d3;
+$border-radius: 1rem;
+
+@import "pkg:bootstrap/scss/variables";
+@import "pkg:bootstrap/scss/variables-dark";
+@import "pkg:bootstrap/scss/maps";
+@import "pkg:bootstrap/scss/mixins";
+@import "pkg:bootstrap/scss/utilities";
+
+
+$utilities: map.merge($utilities, ("text-shadow": (property: text-shadow,
+                class: text-shadow,
+                values: (soft: 0 0.125rem 0.25rem rgba($black, 0.18),
+                    strong: 0 0.25rem 0.5rem rgba($black, 0.28)))));
+
+@import "pkg:bootstrap/scss/root";
+@import "pkg:bootstrap/scss/reboot";
+@import "pkg:bootstrap/scss/type";
+@import "pkg:bootstrap/scss/containers";
+@import "pkg:bootstrap/scss/images";
+@import "pkg:bootstrap/scss/card";
+@import "pkg:bootstrap/scss/buttons";
+@import "pkg:bootstrap/scss/transitions";
+
+@import "pkg:bootstrap/scss/utilities/api";
+
+// - Live Sass Compiler 확장의 경우, VSCODE(2026.12.09) 기준으로, 기존 상대 경로 설정 방식을
+//   보완하여 "pkg:~" 와 "~/" 를 사용할 수 있도록 개선. ( 7.1.1 버전부터 가능 )
+//   - "pkg:" : node_modules 폴더를 기준으로 상대 경로를 설정.
+//   - "~/" : 프로젝트 루트를 기준으로 상대 경로를 설정.
+// 
+// ※ VSCODE(2026.12.09) 기준으로, Live Sass Compiler 설정에서 "특정 버전 설치..." 에서 
+//    7.1.1 버전 확인되지 않음.
+//    - "특정 버전 VSIX 다운로드..." 에서 .vsix 파일 다운받아(버전선택 > 플랫폼 선택) 수동 설치 필요.
+//    - 임의 디렉토리에 해당 .vsix 파일 다운로드.  
+//    - VSCode 명령어 검색창(F1)에서 "Extensions: Install from VSIX..." 입력한 후 실행하면,
+//      파일 선택 탐색기창에서 .vsix 파일 선택하면 자동 설치.
+
+// ============================================================================================================
+
+// @use "sass:map";
+
+// @import "~/bootstrap/scss/functions";
+
+// $primary: #6658d3;
+// $border-radius: 1rem;
+
+// @import "~/bootstrap/scss/variables";
+// @import "~/bootstrap/scss/variables-dark";
+// @import "~/bootstrap/scss/maps";
+// @import "~/bootstrap/scss/mixins";
+// @import "~/bootstrap/scss/utilities";
+
+
+// $utilities: map.merge($utilities, ("text-shadow": (property: text-shadow,
+//                 class: text-shadow,
+//                 values: (soft: 0 0.125rem 0.25rem rgba($black, 0.18),
+//                     strong: 0 0.25rem 0.5rem rgba($black, 0.28)))));
+
+// @import "~/bootstrap/scss/root";
+// @import "~/bootstrap/scss/reboot";
+// @import "~/bootstrap/scss/type";
+// @import "~/bootstrap/scss/containers";
+// @import "~/bootstrap/scss/images";
+// @import "~/bootstrap/scss/card";
+// @import "~/bootstrap/scss/buttons";
+// @import "~/bootstrap/scss/transitions";
+
+// @import "~/bootstrap/scss/utilities/api";

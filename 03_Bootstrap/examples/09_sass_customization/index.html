@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>09 · Bootstrap Sass 커스터마이징</title>
+
+    <!-- custom.scss 와 custom2.scss 를 각각 Sass 로 컴파일하여 Bootstrap CSS 를 연결. -->
+    <link href="scss/custom.css" rel="stylesheet">
+    <!-- <link href="scss/custom2.css" rel="stylesheet"> -->
+</head>
+
+<body class="bg-body-tertiary">
+    <!--
+                < Bootstrap Sass 커스터마이징 결과 확인 >
+
+        - CDN CSS 대신 커스터마이즈한 scss/custom.scss 를 컴파일한 css/custom.css 를 연결.
+        - btn-primary 의 색상과 카드의 둥근 모서리는 Sass 변수 재정의 결과.
+        - text-shadow-soft 와 text-shadow-strong 은 Utilities API 맵에서 추가한 사용자 클래스.
+        - custom.scss 를 바꾸면 Sass 컴파일 명령을 다시 실행해 CSS 결과를 갱신.
+    -->
+    <main class="container py-5">
+        <p class="small fw-semibold text-uppercase text-primary">학습 순서 09</p>
+        <h1 class="text-shadow-soft">Bootstrap Sass 커스터마이징</h1>
+        <p class="lead text-secondary">
+            Bootstrap 의 Sass 변수로 브랜드 테마를 바꾸고 Utilities API로 새 클래스를 추가한다.
+        </p>
+
+        <section class="card mt-4">
+            <div class="card-body p-4">
+                <h2 class="card-title h4 text-shadow-strong">변수로 바뀐 기본 컴포넌트</h2>
+                <p class="card-text">
+                    아래 버튼은 Bootstrap의 <code>btn-primary</code> 클래스다.
+                    Sass 입력에서 <code>$primary</code> 와 <code>$border-radius</code>를 재정의했기
+                    때문에 기본 파랑 대신 보라색 테마를 사용하고, 버튼의 모서리가 더 둥글어졌다.
+                </p>
+                <button class="btn btn-primary" type="button">Primary 버튼</button>
+            </div>
+        </section>
+
+        <section class="mt-4 rounded-3 border bg-white p-4">
+            <h2 class="h5">Utilities API로 추가한 클래스</h2>
+            <p class="mb-0">
+                이 문단의 <code>text-shadow-soft</code> 와 <code>text-shadow-strong</code> 클래스는 Bootstrap 기본 유틸리티가 아니라,
+                Sass 의 <code>$utilities</code> 맵에 등록해 생성한 클래스다.
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

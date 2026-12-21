@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sass 학습 순서별 브라우저 테스트 페이지">
+    <title>04 Scss Syntax · Sass 예제</title>
+    <link rel="stylesheet" href="04_scss_syntax.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #f8fafc;
+            color: #0f172a;
+            font: 16px/1.6 system-ui, sans-serif;
+        }
+
+        main {
+            width: min(760px, 100%);
+            margin: auto;
+        }
+
+        .lesson-note {
+            margin-bottom: 2rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid #cbd5e1;
+            border-radius: .75rem;
+            background: white;
+        }
+
+        .lesson-note h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .demo-area {
+            display: grid;
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header class="lesson-note">
+            <h1>04 Scss Syntax</h1>
+            <p>04_scss_syntax.scss에서 컴파일한 CSS를 이 페이지에 연결합니다.</p>
+            <p>학습용 SCSS를 수정한 뒤 Sass로 다시 컴파일하고 새로 고침하세요.</p>
+        </header>
+        <section class="demo-area">
+            <button class="badge save-button button" type="button">주요 버튼 · badge</button>
+            <button class="cancel-button ghost quiet" type="button">보조 버튼 · cancel-button</button>
+            <article class="card panel box">
+                <h2 class="card-title title">예제 카드</h2>
+                <p>이 문서의 class 이름은 SCSS 예제에서 자주 사용하는 선택자와 연결됩니다.</p>
+                <div class="hero-actions stack"><span class="tag pill token token-primary">태그</span><span
+                        class="status-ok">상태 표시</span></div>
+                <div class="col-1 col-2 col-3 m-top m-right m-bottom m-left span-1 span-2 span-4 banner">그리드와 간격 예제
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+
+</html>

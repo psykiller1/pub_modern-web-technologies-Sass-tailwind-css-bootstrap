@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>02 · Utility-First</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* 일반 CSS 방식 : 이름을 붙인 클래스의 모양을 별도 규칙으로 정의. */
+        .button {
+            margin-top: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 0.5rem;
+            background-color: #2563eb;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!--
+    ##################################################################################################################
+
+                < Utility-First 의 주요 개념 >
+
+     - 유틸리티 클래스 : 속성 하나 또는 한 묶음에 대응하는 미리 만든 클래스
+
+     - p-4              : padding: 1rem
+     - bg-blue-600      : 배경색
+     - text-white       : 글자색
+     - rounded-lg       : 모서리 반경
+     - hover:bg-blue-700: 포인터가 올라갔을 때의 배경
+     - 조합             : 필요한 클래스를 HTML 요소에 나열해 화면 디자인
+
+     - 클래스 이름이 곧 스타일 설명.
+     - 같은 클래스 조합이 여러 파일에서 반복되면 07_reusable_ui.html 에서 묶는 방법을 학습.
+
+    ##################################################################################################################
+    -->
+
+
+    <!--
+        < 이번 파일에서 쓰는 주요 클래스 >
+
+        | 클래스         | 효과                                    | 실제 CSS / 비고                                                     |
+        |----------------|-----------------------------------------|---------------------------------------------------------------------|
+        | space-y-10     | 자식 요소 사이에 세로 간격 2.5rem 부여   | margin-block-end: 2.5rem - :where(.space-y-10 > :not(:last-child))  |
+        | inline-flex    | 내용 너비의 가로 플렉스 컨테이너         | display: inline-flex     - :where(.inline-flex)                     |
+        | items-center   | 플렉스 컨테이너의 세로축 가운데 정렬     | align-items: center      - :where(.items-center)                    |
+
+        - space-y-10     : <main> 의 직계 자식(header, section...) 사이 간격. ( 블록 방향(block axis)으로의 간격 )
+                                - 가로쓰기 : 위 → 아래
+                                - 세로쓰기 : 오른쪽 → 왼쪽
+                           간격 1단계는 0.25rem(4px) 이므로 10단계 = 2.5rem(40px)
+                           ※ Tailwind v4 부터 물리 속성 대신 논리 속성 사용
+                           ( margin-block-end ≒ margin-bottom,  margin-block-start ≒ margin-top )
+                           실제 생성: :where(.space-y-10 > :not(:last-child)) { margin-block-end: 2.5rem }
+                           ※ v3 는 margin-top 을 마지막 자식을 제외한 자식에 적용했음
+                           ※ 실제 CSS 코드를 살펴보면 margin-block-end 뿐만 아니라, margin-block-start 도 코드가 적용된 것을 확인 가능.
+                              이는 역순 레이아웃에서 space-y-reverse 기능을 지원하기 위한 트릭으로써, 코드를 살펴보면
+                            --tw-space-y-reverse: 0; 이라는 CSS 변수가 적용되어 있고, 아래와같이 해당 변수를 스위칭을 위해 곱하는 값으로 사용.
+                        margin-block-start: calc(calc(var(--spacing) * 10) * var(--tw-space-y-reverse))           ->  결과적으로 0 을 곱하게되어 무의미.
+                        margin-block-end: calc(calc(var(--spacing) * 10)  * calc(1 - var(--tw-space-y-reverse)))  ->  결과적으로 1 - 0 = 1 이 곱해지는 결과.
+
+        - inline-flex    : <a> 링크에 사용. 버튼처럼 내용 너비만 차지.
+                           display: flex 와 달리 줄 안에서 인라인으로 배치.
+
+        - items-center   : <a> 링크의 세로 가운데 정렬.
+                           justify-center 와 짝을 이루는 플렉스 정렬 유틸리티 클래스.
+                           ( 가로는 justify-center, 세로는 items-center )
+
+        ##################################################################################################################
+        
+            < 물리속성과 논리속성 >
+        
+        |            | 물리 속성(physical)                     | 논리 속성(logical)                                                 |
+        |------------|-----------------------------------------|--------------------------------------------------------------------|
+        | 예시       | margin-top, margin-left                 | margin-block-start, margin-inline-end                              |
+        | 방향 기준  | 화면의 물리적 방향 (항상 위/아래/좌/우)  | 쓰기 모드(writing mode) 기준                                       |
+        | block 축   | 항상 위→아래                            | 텍스트가 흐르는 방향의 시작~끝(블록이 쌓이는 방향)                  |
+        | inline 축  | 항상 좌→우                              | 텍스트가 나열되는 방향의 시작~끝(한 줄 안에서 글자가 나열되는 방향) |
+        
+        - 일반 가로쓰기(horizontal-tb)에서는 둘이 거의 같음.
+            margin-block-start = margin-top (위쪽)
+            margin-block-end = margin-bottom (아래쪽)
+            margin-inline-start = margin-left (왼쪽, LTR 기준)
+            margin-inline-end = margin-right (오른쪽, LTR 기준)
+        
+        - 논리 속성은 RTL(오른쪽부터 쓰는 언어: 아랍어, 히브리어)이나 세로쓰기에서는 물리 속성과 달리 방향이 자동으로 변환.
+        - 세로쓰기일 때 블럭이 수평으로 쌓이게되므로 margin-block-start 는 "위"가 아니라 오른쪽이 될 수 있음.
+        
+        ##################################################################################################################
+        
+            < :where() CSS 의사 클래스 함수 >
+        
+        - :where() 는 선택자의 가중치(특이도)를 0 으로 강제.
+        - 이렇게 하면 Tailwind 클래스가 후에 오더라도 동일한 특이도를 가진 다른 규칙(프레임워크 CSS)을 효과적으로 재정의 가능.
+    -->
+    <main class="mx-auto max-w-3xl space-y-10 px-6 py-12">
+        <header>
+            <p class="text-sm font-semibold tracking-wide text-blue-700">학습 순서 02</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight">Utility-First</h1>
+            <p class="mt-4 text-slate-600">
+                아래 두 링크는 같은 목적지로 이동하고 버튼처럼 보인다. 첫째는 Tailwind 유틸리티 조합으로, 둘째는 이름 있는 클래스와 일반 CSS 규칙으로 만든다.
+            </p>
+        </header>
+
+        <section>
+            <h2 class="text-sm font-semibold text-slate-500">Tailwind 유틸리티 클래스 조합</h2>
+
+            <!-- px-, py- 에도 논리속성이 적용 : padding-block-start, padding-block-end, padding-inline-start, padding-inline-end -->
+            <a class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                href="#features">학습 계속</a>
+        </section>
+
+        <!--
+            < 의미 있는 클래스 이름과 비교 >
+
+            - class="button" 은 button 이라는 이름을 지정하지만, 이름만으로는 색이나 여백이 결정되지 않음.
+            - 위 <style> 안의 .button 규칙이 그 이름에 실제 모양을 지정.
+            - 아래 링크는 첫 링크와 같은 유틸리티 스타일을 일반 CSS 규칙으로 표현한 비교 예제.
+        -->
+        <section>
+            <h2 class="text-sm font-semibold text-slate-500">이름 있는 클래스와 일반 CSS</h2>
+            <a class="button" href="#features">학습 계속</a>
+        </section>
+
+        <!--
+            | 클래스           | 효과                          | 실제 CSS / 비고              |
+            |------------------|-------------------------------|------------------------------|
+            | border           | 네 변 테두리 두께 1px         | border-width: 1px            |
+
+            - border : 테두리 "두께"만 지정. 색상은 border-색상 클래스가 별도로 담당.
+            - border-slate-200 : border-color 만 설정하므로, border(또는 border-{숫자}) 없이 사용하면
+                                 border-width 가 0 이라 실제로 보이지 않음.
+                                ( Tailwind preflight 가 모든 요소의 border-width 를 0 으로 초기화 )
+
+                            < border (테두리) 스케일 >  border- 접두사, 숫자는 두께 단계
+
+                        | 클래스   | border-width | 설명        |
+                        |----------|--------------|-------------|
+                        | border-0 | 0px          | 테두리 없음 |
+                        | border   | 1px          | 기본 두께   |
+                        | border-2 | 2px          |             |
+                        | border-4 | 4px          |             |
+                        | border-8 | 8px          |             |
+
+                        - 변별 지정 : border-t / border-r / border-b / border-l (위/오른쪽/아래/왼쪽)
+                                     border-x / border-y (가로/세로 양쪽)
+                        - 색상 지정 : border-slate-200, border-blue-500 등 (두께와 별도 클래스)
+        -->
+        <section id="features" class="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 class="text-lg font-semibold">한 요소에 필요한 것만 나열한다</h2>
+            <p class="mt-2 text-slate-600">이 상자는 border, background, padding, radius 클래스를 각자 하나씩 가진다.</p>
+        </section>
+    </main>
+</body>
+
+</html>

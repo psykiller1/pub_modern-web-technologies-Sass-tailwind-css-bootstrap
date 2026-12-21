@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tailwind CSS 유틸리티로 만든 반응형 학습 대시보드">
+
+    <title>학습 대시보드 · Tailwind CSS 프로젝트</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #6658d3;
+        }
+
+        .stat-card {
+            @apply grid gap-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+
+            span {
+                @apply text-sm text-slate-500;
+            }
+            strong {
+                @apply text-2xl;
+            }
+            small {
+                @apply text-xs text-slate-500;
+            }
+        }
+
+        .course-card {
+            @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+        }
+         .course-card-badge { 
+            @apply grid size-12 place-items-center rounded-xl font-extrabold;
+        }
+        .course-card-category {
+            @apply mt-4 text-[.68rem] font-bold tracking-wider text-slate-500;
+        }
+        .course-card-title {
+            @apply mt-1 text-lg font-bold;
+        }
+        .course-card-desc {
+            @apply mt-1 text-sm text-slate-500;
+        }
+        .course-card-progress-track {
+            @apply my-4 h-1.5 overflow-hidden rounded-full bg-slate-100;
+        }
+        .course-card-progress-fill {
+            @apply h-full rounded-full;
+        }
+        .course-card-btn {
+            @apply inline-flex
+                    min-h-10
+                    items-center
+                    rounded-lg
+                    bg-brand
+                    px-4
+                    text-sm
+                    font-bold
+                    text-white
+                    transition
+                    hover:-translate-y-0.5
+                    hover:bg-violet-800
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-2
+                    focus-visible:outline-brand;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <header class="flex items-center justify-between border-b border-slate-200 bg-white px-[5%] py-4">
+        <a class="text-xl font-extrabold tracking-tight" href="#home">
+            Study
+            <span class="text-brand">Flow</span>
+        </a>
+        <nav class="hidden gap-7 text-sm text-slate-500 sm:flex">
+            <a class="hover:text-brand" href="#courses">내 강의</a>
+            <a class="hover:text-brand" href="#progress">학습 현황</a>
+        </nav>
+        <a class="grid size-10 place-items-center rounded-full bg-violet-100 font-bold text-brand" href="#profile">김</a>
+    </header>
+    <main id="home" class="mx-auto w-[90%] max-w-6xl">
+        <section class="py-12 sm:py-14">
+            <p class="text-xs font-extrabold tracking-[.12em] text-brand">MONDAY, 10 NOVEMBER</p>
+            <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">다시 만나 반가워요, 민지님 👋</h1>
+            <p class="mt-2 text-slate-500">오늘도 작은 한 걸음이 실력을 만듭니다. 이어서 학습해 볼까요?</p>
+        </section>
+        <section id="progress" class="grid gap-4 sm:grid-cols-3">
+            <article class="stat-card">
+                <span>이번 주 학습</span>
+                <strong>4.5시간</strong>
+
+                <!-- small : 주된 내용과 관련 있지만 부차적인 보조 정보(저작권, 각주 등)를 나타내는 시맨틱 태그. 기본적으로 더 작은 글자로 렌더링 -->
+                <small>목표 6시간</small>
+            </article>
+            <article class="stat-card">
+                <span>완료한 강의</span>
+                <strong>12개</strong>
+                <small>지난주보다 3개 더</small>
+            </article>
+            <article class="stat-card">
+                <span>연속 학습</span>
+                <strong>7일</strong>
+                <small>꾸준히 이어가고 있어요</small>
+            </article>
+        </section>
+        <section id="courses" class="py-11">
+            <div class="mb-5 flex items-end justify-between">
+                <div>
+                    <p class="text-xs font-extrabold tracking-widest text-brand">CONTINUE LEARNING</p>
+                    <h2 class="mt-1 text-2xl font-bold tracking-tight">이어서 학습하기</h2>
+                </div><a class="text-sm font-bold text-brand" href="#all">전체 강의 보기 →</a>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <article class="course-card">
+
+                    <!-- size-n : width 와 height 를 동시에 동일한 값으로 설정 -->
+                    <div class="course-card-badge bg-violet-100 text-brand">UI</div>
+                    <p class="course-card-category">DESIGN · 8강 중 5강</p>
+                    <h3 class="course-card-title">UI 디자인 기초</h3>
+                    <p class="course-card-desc">좋은 화면을 만드는 디자인 원칙</p>
+                    <div class="course-card-progress-track">
+                        <div class="course-card-progress-fill w-[62.5%] bg-brand"></div>
+                    </div>
+                    <a class="course-card-btn" href="#ui">학습 계속하기</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-card-badge bg-emerald-100 text-emerald-700">JS</div>
+                    <p class="course-card-category">DEVELOPMENT · 12강 중 7강</p>
+                    <h3 class="course-card-title">JavaScript 첫걸음</h3>
+                    <p class="course-card-desc">웹에 움직임을 더하는 프로그래밍</p>
+                    <div class="course-card-progress-track">
+                        <div class="course-card-progress-fill w-[58%] bg-emerald-500"></div>
+                    </div>
+                    <a class="course-card-btn" href="#js">학습 계속하기</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-card-badge bg-orange-100 text-orange-700">UX</div>
+                    <p class="course-card-category">PRODUCT · 6강 중 2강</p>
+                    <h3 class="course-card-title">사용자 경험 설계</h3>
+                    <p class="course-card-desc">사용자의 문제를 발견하고 해결하기</p>
+                    <div class="course-card-progress-track">
+                        <div class="course-card-progress-fill w-1/3 bg-orange-500"></div>
+                    </div>
+                    <a class="course-card-btn" href="#ux">학습 계속하기</a>
+                </article>
+            </div>
+        </section>
+        <aside class="mb-12 flex items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-900">
+            <span class="text-xl">✦</span>
+            <p><strong class="mr-2">오늘의 팁</strong>학습한 내용을 짧게 정리하면 기억에 오래 남아요.</p>
+        </aside>
+    </main>
+    <footer class="border-t border-slate-200 py-5 text-center text-xs text-slate-500">StudyFlow · 나만의 속도로 배우는 즐거움</footer>
+</body>
+
+</html>

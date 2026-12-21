@@ -1,0 +1,28 @@
+.save-button,
+.cancel-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.save-button {
+  background: #2563eb;
+  color: #fff;
+}
+
+.cancel-button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+:root {
+  --brand: #2563eb;
+}
+
+.title {
+  color: var(--brand);
+}
+
+/*# sourceMappingURL=02_sass_vs_css.css.map */

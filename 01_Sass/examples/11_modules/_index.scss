@@ -1,0 +1,48 @@
+// 학습 순서 11 · Sass · 모듈 진입 파셜
+//
+// - @forward 는 다른 파일(_colors.scss, _typography.scss, _components.scss 등)의 멤버를 현재
+//   파일(_index.scss)을 불러오는 쪽( main.scss)으로 다시 넘기는 역할.
+// 
+// - @forward 에 의해 지정한 모듈에 정의된 변수, 믹스인, 함수가 넘어가게되며, CSS 규칙(선택자 정의)이
+//   포함된 경우(_components.scss)에는 main.css 를 컴파일 시 해당 파셜이 포함되어 CSS 를 함께 출력.
+// 
+// - @forward 의 대상은 파셜파일 뿐만 아니라, 모든 .scss 파일에도 사용 가능.
+//   하지만 @forward 를 선언한 _index.scss 파일 자신의 스코프에 포워드한 파일(_colors.scss)의
+//   멤버를 직접 가져오지는 않음. 이때에는 별도의 @use 가 필요.
+//
+// ※ _ 나 - 로 시작하는 멤버는 비공개 처리되어, 해당 멤버를 선언한 모듈 파일 내부에서만 접근 가능.
+
+
+@forward "colors";
+@forward "typography";
+@forward "components";
+
+// ##################################################################################################
+
+//            < @forward 네임스페이스 show 멤베1, 멤버2, ... >
+//
+// - 해당 네임스페이스에서 show 뒤에 나열한 멤버만 공개.
+
+// 상기 @forward "typography"; 코드를 주석 처리하고, 아래 주석을 해제하면
+// typography 의 공개 멤버를 $font-sans 와 $size-body 만으로 제한.
+// 
+// - 직접 컴파일하지 않고 Live Sass Compiler 를 이용시에는 정확한 확인이 안 될 수 있음에 주의.
+//   즉, 컴파일 결과 .css 가 기존 코드에서 바로 변경되지 않고, 그대로 유지되어 .css 에서는
+//   정확한 확인이 불가할 수 있음.
+// - 따라서 직접 컴파일하지 않는 이상, 정확한 확인을 위해서는 출력 창을 지운 뒤
+//   Live Sass Compiler 확장을 잠시 껐다 키면, 출력 창에서 아래와 같은 컴파일 에러 메시지 확인 가능.
+// 
+//       Compilation Error
+//       Error: Undefined variable.
+//          ╷
+//     53 │         font-size: index.$size-title;
+//        │                    ^^^^^^^^^^^^^^^^^
+//          ╵
+// @forward "typography" show $font-sans, $size-body;
+
+// ##################################################################################################
+
+//            < @forward 네임스페이스 hide 멤버1, 멤버2, ... >
+//
+// - 해당 네임스페이스에서 hide 뒤에 나열한 멤버만 제외하고 공개.
+//   @forward "typography" hide $size-title;

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sass 변수와 믹스인으로 구성한 반응형 학습 대시보드">
+    <title>학습 대시보드 · Sass 프로젝트</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home">Study<span>Flow</span></a>
+        <nav aria-label="주 메뉴"><a href="#courses">내 강의</a><a href="#progress">학습 현황</a></nav>
+        <a class="profile" href="#profile" aria-label="내 프로필">김</a>
+    </header>
+    <main id="home" class="container">
+        <section class="welcome">
+            <p class="eyebrow">MONDAY, 10 NOVEMBER</p>
+            <h1>다시 만나 반가워요, 민지님 👋</h1>
+            <p>오늘도 작은 한 걸음이 실력을 만듭니다. 이어서 학습해 볼까요?</p>
+        </section>
+        <section id="progress" class="summary" aria-label="이번 주 학습 요약">
+            <article><span>이번 주 학습</span><strong>4.5시간</strong><small>목표 6시간</small></article>
+            <article><span>완료한 강의</span><strong>12개</strong><small>지난주보다 3개 더</small></article>
+            <article><span>연속 학습</span><strong>7일</strong><small>꾸준히 이어가고 있어요</small></article>
+        </section>
+        <section id="courses" class="courses">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CONTINUE LEARNING</p>
+                    <h2>이어서 학습하기</h2>
+                </div><a href="#all">전체 강의 보기 →</a>
+            </div>
+            <div class="course-grid">
+                <article class="course-card">
+                    <div class="course-icon violet">UI</div>
+                    <p class="tag">DESIGN · 8강 중 5강</p>
+                    <h3>UI 디자인 기초</h3>
+                    <p>좋은 화면을 만드는 디자인 원칙</p>
+                    <div class="progress"><span style="width:62.5%"></span></div><a class="button" href="#ui">학습 계속하기</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-icon mint">JS</div>
+                    <p class="tag">DEVELOPMENT · 12강 중 7강</p>
+                    <h3>JavaScript 첫걸음</h3>
+                    <p>웹에 움직임을 더하는 프로그래밍</p>
+                    <div class="progress"><span style="width:58%"></span></div><a class="button" href="#js">학습 계속하기</a>
+                </article>
+                <article class="course-card">
+                    <div class="course-icon peach">UX</div>
+                    <p class="tag">PRODUCT · 6강 중 2강</p>
+                    <h3>사용자 경험 설계</h3>
+                    <p>사용자의 문제를 발견하고 해결하기</p>
+                    <div class="progress"><span style="width:33%"></span></div><a class="button" href="#ux">학습 계속하기</a>
+                </article>
+            </div>
+        </section>
+        <aside class="tip"><span aria-hidden="true">✦</span>
+            <p><strong>오늘의 팁</strong> 학습한 내용을 짧게 정리하면 기억에 오래 남아요.</p>
+        </aside>
+    </main>
+    <footer>StudyFlow · 나만의 속도로 배우는 즐거움</footer>
+</body>
+
+</html>

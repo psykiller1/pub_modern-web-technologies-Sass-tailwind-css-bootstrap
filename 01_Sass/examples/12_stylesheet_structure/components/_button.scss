@@ -1,0 +1,11 @@
+// 학습 순서 12 · components · 버튼
+
+@use "../abstracts" as a;
+
+.button {
+    @include a.button-base(a.$primary, #fff);
+
+    &:hover {
+        background: a.$primary-strong;
+    }
+}

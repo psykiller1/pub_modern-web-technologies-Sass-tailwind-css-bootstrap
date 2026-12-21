@@ -1,0 +1,18 @@
+// 학습 순서 12 · pages · 홈
+
+@use "../abstracts" as a;
+
+.page-home {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: a.space(3);
+
+    .cards {
+        display: grid;
+        gap: a.space(2);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}

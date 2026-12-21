@@ -1,0 +1,20 @@
+// 학습 순서 12 · components · 카드
+
+@use "../abstracts" as a;
+
+.card {
+    padding: a.space(3);
+    border: 1px solid a.$line;
+    border-radius: a.$radius;
+    background: a.$paper;
+
+    h2 {
+        margin: 0 0 a.space(1);
+        font-size: 1.25rem;
+    }
+
+    p {
+        margin: 0;
+        color: a.$muted;
+    }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>08 · Bootstrap 랜딩 페이지</title>
+    <!--
+    ##################################################################################################################
+
+    - 같은 문구의 다른 구현 :
+      01_Sass/examples/13_landing/index.html
+      02_TailwindCSS/examples/08_landing_page.html
+
+    ##################################################################################################################
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <header class="border-bottom bg-white">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">Nova Studio</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="landingNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#features">학습</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#signup">소식</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container py-5">
+            <div class="col-lg-8 px-0">
+                <h1 class="display-5 fw-bold">같은 화면을 세 가지 스타일 도구로 만든다</h1>
+                <p class="lead text-secondary">Bootstrap 은 미리 만든 네비게이션, 버튼, 카드, 폼 클래스를 조합해 페이지를 구성한다.</p>
+
+                <!-- rounded-pill : 버튼 모서리를 완전히 둥글게 만드는 변형 (border-radius:50rem) -->
+                <a class="btn btn-primary rounded-pill px-4" href="#signup">소식 받기</a>
+                <a class="btn btn-outline-secondary rounded-pill px-4 ms-2" href="#features">구성 보기</a>
+            </div>
+        </section>
+
+        <section class="container pb-5" id="features">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <p class="text-primary fw-bold mb-2">01</p>
+                            <h2 class="h5 card-title">컴포넌트</h2>
+                            <p class="card-text text-secondary mb-0">navbar, btn, card 가 간격과 상태를 이미 가지고 있다.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <p class="text-primary fw-bold mb-2">02</p>
+                            <h2 class="h5 card-title">그리드</h2>
+                            <p class="card-text text-secondary mb-0">col-md-4 세 개가 768px 이상에서 한 줄을 이룬다.</p>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="card h-100">
+                        <div class="card-body">
+                            <p class="text-primary fw-bold mb-2">03</p>
+                            <h2 class="h5 card-title">동작</h2>
+                            <p class="card-text text-secondary mb-0">좁은 화면의 메뉴는 bundle 스크립트가 collapse 로 연다.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="container pb-5" id="signup">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="h4">학습 소식</h2>
+                    <p class="text-secondary">이 폼은 스타일 확인용이다. 입력값은 서버로 보내지 않는다.</p>
+                    <form class="row g-2">
+
+                        <!-- col-sm : 576px 이상에서 남은 너비를 채우는 그리드 클래스. 그 미만에서는 한 줄 전체를 차지. -->
+                        <div class="col-sm">
+                            <label class="visually-hidden" for="email">이메일</label>
+
+                            <!-- form-control-lg : 입력 박스를 한 단계 크게 키우는 크기 변형 -->
+                            <input class="form-control form-control-lg rounded-pill" id="email" type="email"
+                                placeholder="email@example.com" autocomplete="email">
+                        </div>
+
+                        <!-- col-sm-auto : sm 이상에서 내용물 너비만큼만 차지하는 자동 폭 컬럼 -->
+                        <div class="col-sm-auto">
+
+                            <!-- btn-lg : 버튼을 한 단계 크게 키우는 크기 변형 -->
+                            <button class="btn btn-primary btn-lg rounded-pill px-4" type="button">등록</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top py-4 text-secondary">
+        <div class="container">Bootstrap 예제 08 · Nova Studio</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

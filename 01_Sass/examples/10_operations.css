@@ -1,0 +1,83 @@
+.box {
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.banner {
+  padding: 32px;
+  font-weight: 700;
+  border: 1px solid #ee0a0a;
+}
+
+.col-1 {
+  width: 25%;
+}
+
+.col-2 {
+  width: 50%;
+}
+
+.col-3 {
+  width: 75%;
+}
+
+.row-1 {
+  width: 25%;
+}
+
+.row-2 {
+  width: 50%;
+}
+
+.m-top {
+  margin-top: 16px;
+}
+
+.m-right {
+  margin-right: 16px;
+}
+
+.m-bottom {
+  margin-bottom: 16px;
+}
+
+.m-left {
+  margin-left: 16px;
+}
+
+.status-ok {
+  color: #16a34a;
+  background: rgb(125.9216216216, 237.5783783784, 167.1);
+}
+
+.status-wait {
+  color: #d97706;
+  background: rgb(252.0807174888, 204.399103139, 149.4192825112);
+}
+
+.box-sm {
+  padding: 4px;
+  margin: 8px;
+}
+
+.box-md {
+  padding: 8px;
+  margin: 16px;
+}
+
+.box-lg {
+  padding: 16px;
+  margin: 24px;
+}
+
+.span-1 {
+  flex-basis: 12.5%;
+}
+
+.span-2 {
+  flex-basis: 25%;
+}
+
+.span-4 {
+  flex-basis: 50%;
+}/*# sourceMappingURL=10_operations.css.map */
