@@ -31,7 +31,7 @@
             - 색, 글꼴, 간격을 설계 토큰으로 추가하는 CSS 블록
             - 여기서 정의한 변수는 :root 의 CSS 변수(--color-brand)로 컴파일되며, HTML 에서 실제로
               사용한 클래스만 자동으로 유틸리티 소스로 인식되어, 해당 클래스에 대응되는
-              .text-brand, .bg-brand, .border-brand 등의 클래스 이름으로 변환되어 아래와같이 CSS 가 생성.
+              .text-brand, .bg-brand, .border-brand 등의 팔레트 클래스 이름으로 변환되어 아래와같이 CSS 가 생성.
 
                 :root { --color-brand: #2563eb; }
 
@@ -47,10 +47,12 @@
         @theme {
 
             /* 
-               --{네임스페이스}-{클래스명}
-                   ↑                  ↑
-                   유틸리티 "종류"     변형 키
-                   (color, font...)   (brand, display...)
+                --{네임스페이스}-{클래스명}
+                    ↑                  ↑
+                    유틸리티 "종류"     변형 키
+                    (color, font...)   (brand, display...)
+
+                - 네임스페이스는 예약어이지만, 클래스명은 사용자 지정 명칭.
             */
             --color-brand: #2563eb;
         }
@@ -63,7 +65,7 @@
     - class="..." 에서의 유틸리티 클래스를 모두 암기할 필요는 없고, Tailwind CSS IntelliSense(Tailwind Labs, bradlc)
       확장 프로그램을 사용하면 자동완성 기능을 사용 가능.
 
-    - 단, Tailwind IntelliSense 가 v4 를 인식하게 하려면 input.css(input 는 임의 명칭) 와 같은 Tailwind 를 가져오는
+    - 단, Tailwind IntelliSense 가 Tailwind v4 를 인식하게 하려면 input.css(input 는 임의 명칭) 와 같은 Tailwind 를 가져오는
       CSS 파일이 필요하며, 해당 CSS 파일에 @import "tailwindcss";  가 선언되어 있어야함에 주의.
 
     =================================================================================================================================
@@ -78,10 +80,13 @@
                             - `stone` - 따뜻한 베이지 회색 - `#78716c` 계열
                         팔레트는 50(가장 밝음)부터 950(가장 어두움)까지 11단계로 구성되어 있는 명도와 유사.
                         50 → 100 → 200 → 300 → 400 → 500 → 600 → 700 → 800 → 900 → 950
-                        단계 값을 생략하면 기본값(500)이 적용.
-                        투명도 적용시에는 /<알파값> 을 사용 ( 예: bg-slate-200/50 )
+                        단계 값을 생략하면 아무런 CSS 도 생성되지 않음에 주의.
+                        불투명도 적용시에는 /<알파값> 을 사용 ( 예: bg-slate-200/50 )
+                        /<알파값>(opacity modifier)의 범위는 0 ~ 100 이며, /0 은 완전 투명, /100 은 불투명. (기본과 동일)
+                        slate 등과 같은 팔레트 색상명 대신에 bg-[#hex]/<알파값> 형식으로 직접 16진수 색상을 지정 가능.
+                        단, 이때 팔레트 단계 값(50 ~ 950)은 지정 불가함에 주의.
 
-    - text-slate-500  : 본문 글자색. slate 팔레트에서 기준이 되는 중간 색.
+    - text-slate-500  : 본문 글자색. bg- 와 동일한 팔레트 색상명 및 형식 사용.
 
     - antialiased     : 글자 깨짐 방지(글자 렌더링 품질 개선)
                         일반 CSS 속성 : -webkit-font-smoothing: antialiased;  에 대응.
@@ -109,11 +114,11 @@
     
     - px-6 py-12      : 패딩의 좌우 1.5rem(24px), 상하 3rem(48px). 간격 1단계는 0.25rem(4px)
 
-    - text-sm         : 글자 크기 1단계 (0.875rem)
+    - text-sm         : 글자 크기 ( 0.875rem : 14px )
 
                             < 글자 크기 스케일 >  sm 은 small 의 약자, text-base 가 sm 다음 단계
                         
-                        - 단계가 올라갈수록 글자가 커짐 (xs < sm < base < lg < xl < 2xl ...)
+                        - 단계가 올라갈수록 글자가 커짐 ( xs < sm < base < lg < xl < 2xl ... < 9xl )
 
                         | 클래스      | 크기        | px 환산 | 라인 높이  |
                         |-------------|-------------|---------|------------|
@@ -123,7 +128,7 @@
                         | text-lg     | 1.125rem    | 18px    | 1.75rem    |
                         | text-xl     | 1.25rem     | 20px    | 1.75rem    |
                         | text-2xl    | 1.5rem      | 24px    | 2rem       |
-                        | text-3xl~9xl| 점점 커짐   | -       | -          |
+                        | text-3xl~9xl| -           | -       | -          |
 
                         - 임의 값 지정  : text-[15px] 처럼 대괄호로 직접 입력 가능
 
@@ -165,12 +170,12 @@
                         - 임의 값 지정 : tracking-[0.2em] 처럼 대괄호로 직접 입력 가능
 
     - text-brand      : @theme 의 --color-brand 에서 만들어진 글자색
-    - mt-2            : 상단 margin 2단계 (0.5rem)
+    - mt-2            : margin-top 2단계 (0.5rem) - 간격 1단계는 0.25rem(4px)
     - text-3xl        : 글자 크기 3단계 (1.875rem)
     - font-bold       : 글자 두께
     - tracking-tight  : 글자 간격 좁게
     
-    - mt-4            : 상단 margin 4단계 (1rem)
+    - mt-4            : margin-top 4단계 (1rem)
 
                             < mt / m(상하좌우) 계열 (margin) 스케일 >  숫자는 간격 단계, 1단계 = 0.25rem(4px)
 
@@ -227,10 +232,10 @@
                         | rounded-4xl  | 2rem     | 32px    | v4 에서 추가               |
                         | rounded-full | 9999px   | -       | 요소가 정사각형이면 완전 원 |
 
-                        - 임의 값 지정 : rounded-[10px], rounded-t-[15px] 등 대괄호로 직접 입력 가능
+                        - 임의 값 지정 : rounded-[10px], rounded-t-[15px] 등 대괄호로 직접 입력 가능.
 
     - text-white : 텍스트 색상을 흰색으로 설정.
-                   white, black, transparent, current 등은 팔레트가 아니라 단일 색상이라, -500 과 같은 단계가 붙지 않음
+                   white, black, transparent, current 등은 팔레트가 아니라 단일 색상이라, -500 과 같은 단계가 붙지 않음.
                    slate, red 등 팔레트 색상은 50 ~ 950 단계가 있어 반드시 단계를 붙여야 함 (text-red 만으로는 동작 안 함)
 
                             < 색상 클래스 형태 >  색상 유틸리티는 {색상} 또는 {색상}-{단계} 형태
@@ -272,11 +277,22 @@
 
         npm install tailwindcss @tailwindcss/cli
 
-    2. input.css 파일을 만들고 다음 한 줄을 삽입. ( .css 파일은 임의 명칭 )
+    2. input.css 파일을 만들고 다음 한 줄을 삽입. ( .css 파일명은 임의 명칭 )
 
         @import "tailwindcss";
 
-    3. HTML 이 있는 폴더를 읽어 정적 CSS 를 자동 생성.
+    3. HTML 에서는 Play CDN script 와 style 블록을 제거하고 styles.css 를 연결.
+    
+        <link rel="stylesheet" href="styles.css">
+    
+    
+    4. 프로젝트 전용 색은 input.css 의 @theme 블록에 추가.
+    
+        @theme {
+        --color-brand: #2563eb;
+        }
+
+    5. HTML 이 있는 폴더를 읽어 정적 CSS 를 자동 생성.
 
         npx @tailwindcss/cli -i input.css -o styles.css                  - 한 번만 실행
         npx @tailwindcss/cli -i input.css -o styles.css --watch          - 지속 감시하여 변경 시 자동으로 styles.css 파일을 재생성
@@ -290,15 +306,4 @@
         | --watch   | watch   : 파일 변경 감시 모드           | input.css 나 HTML 파일 변경 시 자동으로 재빌드     |
         |           |                                         | (터미널이 계속 실행 중인 상태로 보이는 것이 정상,  |
         |           |                                         |  중지하려면 Ctrl + C)                             |
-
-    4. HTML 에서는 Play CDN script 와 style 블록을 제거하고 styles.css 를 연결.
-
-        <link rel="stylesheet" href="styles.css">
-
-
-    5. 프로젝트 전용 색은 input.css 의 @theme 블록에 추가.
-
-        @theme {
-            --color-brand: #2563eb;
-        }
 -->
