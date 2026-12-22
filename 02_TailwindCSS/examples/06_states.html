@@ -21,7 +21,9 @@
      - disabled:         : 비활성 요소. disabled 속성이 있을 때
      - group-hover:      : 부모가 class="group" 이고, 그 부모 위에 포인터가 있을 때 그 자식에 적용
      - peer-checked:     : 앞선 형제가 class="peer" 이고 체크되었을 때
-
+     
+     - group 와 peer 는 스타일을 직접 적용하지 않고, 다른 선택자가 "여기를 기준점으로 삼아라" 라고 표시하는
+       역할을 담당하는 마커 클래스로써, 문법적 예약어는 아니지만 명칭이 약속되어 있는 일반 클래스.
      - 관례상 상태 접두사는 반응형 접두사 뒤에 명시.  -  md:hover:bg-blue-700 
 
     ##################################################################################################################
@@ -73,8 +75,11 @@
                 scale     | scale: 0.95;                | scale-95        (x, y 동일 배율)
                           | scale: 1.5 0.8;             | scale-x-150 scale-y-80  (축별 배율)
             
-            - translate-x-1/2 : 수평 방향으로 요소 너비의 1/2 만큼 이동함을 의미하는 것으로써,
-              요소크기만큼 이동시에는 분수표기 방식 이용.
+            - translate-x-4 : 수평 방향으로 1rem (4 * 0.25rem) 만큼 이동함을 의미하며, 임의 단위를 사용하려면
+                              translate-[50px], translate-x-[16px] 등과 같이 사용.
+                              translate 속성의 문법은 translate: <x> <y> 인데, 값이 하나면 y 는 0 으로 간주하므로
+                              translate-[50px] 은 translate-x-[50px] 과 동일.
+            - translate-x-1/2 : 수평 방향으로 요소 너비의 1/2 만큼 이동함을 의미하는 것으로써, 요소크기만큼 이동시에는 분수표기 방식 이용.
             - 임의 값(임의 단위)으로 한 번에 지정 : translate-[50px_100px] 과 같이 _로 구분하여 x, y 각각 지정 가능.
             - 음수는 클래스 앞에 - 를 붙여 사용 : -translate-x-4, -rotate-12
 
@@ -128,7 +133,7 @@
                 hover:bg-blue-700 
                 focus-visible:outline 
                 focus-visible:outline-offset-5 
-                focus-visible:outline-yellow-400 
+                focus-visible:outline-yellow-400    
                 active:scale-95" type="button">포인터를 올려 보세요</button>
             <button
                 class="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
@@ -144,7 +149,7 @@
                 2) 상태에 반응할 자손 요소에 group-<상태>:<유틸리티> 를 추가.
                     예) group-hover:text-blue-700 -> 부모 .group 위에 포인터가 있으면 자식 요소에 적용.
             - 동작 : 부모에 :hover 같은 상태가 생기면 group-hover: 를 지정한 그 안의 모든 자손이 반응.
-                    자식 자신에 hover: 를 쓰는 것과 달리, 카드 어디를 호버해도 반응.
+                     자식 자신에 hover: 를 쓰는 것과 달리, 카드 어디를 호버해도 반응.
             - 사용 가능한 상태 : group-hover, group-focus, group-focus-visible, group-active, group-disabled 등.
             - 이름 지정 : 여러 그룹이 섞이면(중첩되면) 이를 식별하기 위해 부모에 group/sidebar 처럼
                         "group/세부그룹명" 형태로 이름을 붙이고, 자식에 group-hover/sidebar:text-blue-700 처럼 지정.
@@ -184,8 +189,9 @@
 
             - sr-only 는 화면에는 보이지 않는데, 어떻게 체크가 되는지 의아할 수도 있지만, 시각적으로 숨겨져
               있을뿐 DOM 상에는 1픽셀짜리 투명 요소로 그대로 존재.
-              따라서 시각적으로는 해당 자리에 span 요소가 있는 것처럼 보이지만, 실제로는 클릭 등 사용자 상호작용이 가능.
-              따라서 실제 상태는 숨겨진 input 이 관리하고, 보이는 span 은 그 상태를 CSS 로 "그려내는" 것.
+              따라서 시각적으로는 해당 자리에 span 요소들이 있는 것처럼 보이지만, 실제로는 label 덕분에 span
+              클릭이 input 의 상태 변경을 전달함으로써, 클릭 등 사용자 상호작용이 가능.
+              따라서 실제 상태는 숨겨진 input 이 관리하고, 보이는 span 들은 그 상태를 CSS 로 "그려내는" 것.
               즉, span 모양 자체는 그냥 장식이고, 진짜 체크박스는 보이지 않는 1px input 이 담당.
         -->
         <div id="peer" class="rounded-xl bg-white p-5">
