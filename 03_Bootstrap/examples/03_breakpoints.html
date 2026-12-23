@@ -79,9 +79,7 @@
     - xl       : 1200px 이상
     - xxl      : 1400px 이상
 
-    - col-12 col-md-6 col-lg-4 : 좁은 화면은 한 줄, md 는 절반, lg 는 12 그리드 중 4칸을 차지함으로써 1/3 크기로 배치.
-                                col-12 는 width: 100% 이라 항상 한 줄을 통째로 차지하는 반면, col 은
-                                flex: 1 0 0% (grow 1, shrink 0, basis 0) 이라 남는 공간을 다른 col 과 나눠 가짐.
+    - col-md-6 col-lg-4 : 좁은 화면은 한 줄, md 는 절반, lg 는 12 그리드 중 4칸을 차지함으로써 1/3 크기로 배치.
     - d-none d-md-block        : md 미만에서 숨기고 md 이상에서 표시
     - d-md-none                : md 이상에서 숨김
     - text-center text-md-start: md 이상에서 왼쪽 정렬
@@ -115,19 +113,19 @@
         <p class="alert alert-success d-none d-md-block mt-4" role="status">768px 이상에서만 보이는 안내</p>
 
         <div class="row g-3 mt-2">
-            <div class="col-12 col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4">
                 <div class="p-3 bg-white border rounded h-100">
                     <h2 class="h5">기본 한 줄</h2>
                     <p class="mb-0 text-secondary">col-12 가 좁은 화면의 전체 너비이다.</p>
                 </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-4">
+            <div class="col-md-6 col-lg-4">
                 <div class="p-3 bg-white border rounded h-100">
                     <h2 class="h5">md 절반</h2>
                     <p class="mb-0 text-secondary">768px 부터 두 칸이 한 줄에 놓인다.</p>
                 </div>
             </div>
-            <div class="col-12 col-lg-4">
+            <div class="col-lg-4">
                 <div class="p-3 bg-primary text-white rounded h-100">
                     <h2 class="h5">lg 세 번째 열</h2>
                     <p class="mb-0">992px 부터 세 열이 된다. 그 미만에서는 다음 줄이다.</p>
