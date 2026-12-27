@@ -87,6 +87,7 @@
               쓰는 도구로 구분되는데, Vite 는 개발용 도구이므로 devDependencies 에 둠으로써, 프로덕션 설치 시 자동으로
               제외되어 불필요한 패키지 다운로드를 막을 수 있음.
               ※ 옵션을 빼면 dependencies 에 들어가지만 동작은 동일. 차이는 분류 위치와 프로덕션 설치 여부.
+                 옵션 -d 는 디버그 로깅 옵션이므로 대소문자 구분에 주의.
              ( 두 명령은 `npm install bootstrap && npm install -D vite` 처럼 한 줄로 합쳐도 가능. )
     3) package.json 의 "scripts" 에 "dev": "vite" 를 추가.
          └ "dev" 라는 스크립트 이름으로 vite 명령을 실행하도록 등록.

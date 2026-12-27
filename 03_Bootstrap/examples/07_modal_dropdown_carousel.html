@@ -5,8 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>07 · Modal, Dropdown, Carousel</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- 슬라이드 인디케이터(점) 활성 점 색상만 교체 -->
+    <!-- <style>
+        .carousel-indicators {
+            --bs-carousel-indicator-active-bg: hotpink;
+        }
+    </style> -->
 </head>
 
 <body class="bg-body-tertiary">
@@ -26,8 +32,8 @@
      - data-bs-slide="prev|next"  : 이전, 다음
      - data-bs-ride="carousel"    : 페이지를 열면 자동으로 넘어감
 
-     - 세 컴포넌트 모두 bootstrap.bundle.min.js 가 있어야 버튼이 동작한다.
-     - CSS 만 연결하면 메뉴와 대화상자는 열리지 않는다.
+     - 세 컴포넌트 모두 bootstrap.bundle.min.js 가 있어야 버튼이 동작.
+     - CSS 만 연결하면 메뉴와 대화상자는 열리지 않음.
 
     ##################################################################################################################
 
@@ -51,7 +57,8 @@
 
 - .dropdown-menu : 실제로 펼쳐지는 메뉴 표면. position:absolute + top:100% + left:0 으로 .dropdown 래퍼의 바로 아래에
                    붙고, display:none 상태로 숨어 있다가 JS 가 .show 클래스를 붙이면 display:block 으로 펼쳐짐.
-                   min-width:10rem + padding:.5rem 0 + 흰 배경 + 테두리 + 둥근 모서리 + box-shadow 로 "떠 있는 패널" 느낌을 생성.
+                   min-width:10rem + padding:.5rem 0 + 흰 배경 + 테두리 + 둥근 모서리 + box-shadow 로 "떠 있는 패널"
+                   느낌을 생성.
 
 - .dropdown-item : 메뉴 안의 각 <a> 항목. display:block + width:100% + padding:.25rem 1rem 으로
                    클릭 영역을 만들고, color/text-decoration 을 정리해 링크 기본 스타일을 지움.
@@ -71,7 +78,7 @@
 
 - .modal-dialog : 모달의 가로 위치와 너비를 담당하는 래퍼.
                   margin:0 auto 로 수평 중앙 정렬하고, max-width:500px 기본값을 가지며, modal-sm / .modal-lg 등
-                  크기 변형 클래스를 .modal-dialog 에 추가하여 너비 조절 가능.
+                  크기 변형 클래스를 .modal-dialog 에 추가하여 브레이크 포인트별 너비 조절 가능.
 
 - .modal-content : 실제 눈에 보이는 모달 "표면".
                   position:relative + display:flex + flex-direction:column 로 내부를 세로로 쌓고, 흰 배경 + 테두리
@@ -79,19 +86,25 @@
 
 - .modal-header / .modal-footer : 상단(제목 + 닫기 버튼)과 하단(액션 버튼들) 구성 래퍼.
                                   .modal-header .btn-close 의 경우 ms-auto(margin-left:auto) 로 우측 정렬.
-                                  .btn btn-secondary 는 .modal-footer 에서 justify-content-end(justify-content: flex-end) 로 우측 정렬.
+                                  .btn btn-secondary 는 .modal-footer 에 의해 justify-content-end
+                                  (justify-content: flex-end) 로 우측 정렬.
 
 - .modal-title : 모달 제목에 붙이는 클래스로써, margin-bottom:0 + line-height:1.5 만 규정.
                  실제 글자 크기는 함께 쓴 타이포 클래스(fs-5)가 결정하는데, 이는 card-title 과 같은 분업 구조.
 
-- .btn-close : Bootstrap 이 내장한 X 닫기 버튼 클래스로써, 별도 아이콘 파일 없이 ::before 의 SVG data-uri 로 "✕" 모양을 생성.
-               data-bs-dismiss="modal" 과 짝을 이뤄 클릭 시 모달을 닫음.
+                 ※ fs- 유틸리티 : font-size 전용 클래스로써, fs-1 ~ fs-6 범위에서 선택 가능.
+                    값은 h1 ~ h6 의 글자 크기와 1:1 로 대응(fs-1 : 2.5rem, fs-5 : 1.25rem, fs-6 : 1rem 등)
+                    되며 반응형 변형(fs-3-md 등)은 없음.
+
+- .btn-close : Bootstrap 이 내장한 X 닫기 버튼 클래스로써, 별도 아이콘 파일 없이 ::before 의 SVG data-uri 로 "✕"
+               모양을 생성.
+               data-bs-dismiss="modal" 과 짝을 이뤄 클릭 시 모달을 닫음.(SVG : 백터 이미지 포맷)
 
 - .modal-body : 모달의 실제 내용 영역.
                 flex:1 1 auto + padding:1rem 으로 modal-content 안에서 남는 세로 공간을 전부 채우고 여백을 제공.
 
 - data-bs-dismiss="modal" : data-bs-toggle 과 반대 방향의 지시로써, "클릭하면 modal 을 닫아라"고 JS 에 알리는 HTML 속성.
-                            닫기 버튼과 푸터의 버튼에 붙이며, 배경(.modal-backdrop) 클릭이나 Esc 키도 동일한 dismiss 동작을 트리거.
+                            닫기 버튼과 푸터의 버튼에 붙이며, 배경(.modal-backdrop) 클릭도 동일한 dismiss 동작을 트리거.
 
                             ※ .modal-backdrop 은 HTML 에 정적 구성되어 있지 않고, JS 가 모달을 열 때 동적으로 생성.
 
@@ -108,18 +121,25 @@
 
 - .slide : .carousel 과 짝을 이루는 클래스로써, .carousel-item 에 slide 애니메이션의 transition 규칙을 발동시켜줌.
            .slide 가 없으면 이미 보여지고 있는 슬라이드가 페이드(서서히) 없이 순간이동하듯 바뀜.
-           ( carousel-fade 클래스를 추가로 붙이면 좌/우 슬라이딩 대신 컨데이너 안에서만 페이드 전환 )
+           ( carousel-fade 클래스를 추가로 붙이면 좌/우 슬라이딩 대신 컨데이너 안에서만 나타나고 사라지는 페이드 전환 )
 
 - data-bs-ride="carousel" : 페이지 로드 직후 자동으로 슬라이드 전환을 시작하라는(오토 슬아이드) HTML 속성.
                             interval 은 data-bs-interval="5000"(밀리초) 로 조절 가능.
 
-                            ※ data-bs-? 속성 자동완성은 VSCODE - Bootstrap v5 Snippets & Tool 에서 제공. 단, 데빈 데스크탑에서는 미지원.
-                               VSCOD 에 해당 확장을 설치하면, .css 파일에서 자동완성 기능이 비활성회되고 코드 하이라이팅 기능도 비활성화.
+                            ※ data-bs-? 속성 자동완성은 VSCODE - Bootstrap v5 Snippets & Tool 에서 제공.
+                               단, 데빈 데스크탑에서는 미지원하므로 03_Bootstrap\examples\09_sass_customization\scss\custom2.scss
+                               파일을 참고하여 "특정 버전 VSIX" 을 별도로 다운로드하여 설치.
+                               VSCOD 에 해당 확장을 설치하면, .css 파일에서 자동완성 기능이 비활성회되고,
+                               코드 하이라이팅 기능도 비활성화.
                                이는 VSCODE IDE  우측 하단에 표시되는 언어 설정 부분을 Bootstrap -> CSS 로 변경하면 간단히 해결.
                             
 - .carousel-inner : 실제 슬라이드들이 들어가는 컨테이너. position:relative + overflow:hidden + width:100% 로 슬라이드가
                     이 상자를 벗어나지 못하게 자르고, 각 .carousel-item 은 position:relative + display:none 상태로 숨어
                     있다가 .active 가 붙으면 display:block. transform: translateX 로 좌우 슬라이딩 애니메이션이 적용.
+
+- .carousel-item : 개별 슬라이드 한 장. 기본 display:none(숨김)이고, .active 가 붙은 것만 화면에 표시.
+                    최초 로드 시 보여야할 슬라이드 아이템에 .active 를 직접 넣어 첫 화면에 뭐가 보일지 결정.
+                    .active 는 최초 로드 시에는 JS 가 자동으로 붙여주지 않으며, .active 가 붙는 순간 transition 으로 슬라이드 인/아웃이 실행.
 
 - .carousel-indicators : 하단의 점(dot) 인디케이터 영역. position:absolute + bottom:0 + 수평 중앙 정렬로 슬라이드 위에 겹쳐
                          표시되고, 각 button 에 data-bs-target="#id" + data-bs-slide-to="n" 으로 "몇 번 슬라이드로 갈지"를 지정.
@@ -127,13 +147,21 @@
                          인디케이터 중 최초 로드되는 슬라이드(.carousel-item)에 해당하는 버튼에만 .active 를 붙여 현재 위치를 표시
                          ( .active 의 기본 스타일은 배경색이 흰색으로 길쭉해짐 )
 
-                         ※ Bootstrap 5는 인디케이터의 다양한 스타일 변형 클래스를 별도로 제공하지 않으므로, 색상이나 크기 등을
+                         ※ Bootstrap 5 는 인디케이터의 다양한 스타일 변형 클래스를 별도로 제공하지 않으므로, 색상이나 크기 등을
                             변경하려면 커스텀 CSS 를 작성(CSS 또는 Sass 변수를 사용)하여 기본 스타일을 재정의.
+                            커스텀 CSS 는 bootstrap.css 파일보다 뒤에 로드되어야 하므로, 빌드 시 Bootstrap CSS 파일을 임포트한
+                            JS 파일에서 컴스텀 CSS 파일을 임포트하여 사용.
+                            - CDN 방식(이 파일) : bootstrap <link> 다음에 커스텀 CSS <link> 를 추가.
+                            - npm + Vite 빌드 방식 : main.js 에서 bootstrap css import 다음에 커스텀 css 를 import.
 
-
-- .carousel-item : 개별 슬라이드 한 장. 기본 display:none(숨김)이고, .active 가 붙은 것만 화면에 표시.
-                   최초 로드 시 보여야할 슬라이드 아이템에 .active 를 직접 넣어 첫 화면에 뭐가 보일지 결정.
-                   .active 는 최초 로드 시에는 JS 가 자동으로 붙여주지 않으며, .active 가 붙는 순간 transition 으로 슬라이드 인/아웃이 실행.
+                         ※ 인디케이터 커스터마이징은 Sass 없이 CSS 만으로 가능 :
+                            1) 활성 점 색상 → CSS 변수 --bs-carousel-indicator-active-bg 만 바꾸면 변경. (상기 주석처리된 style 태그 참고)
+                            2) 크기·간격·투명도·모서리 → Sass 변수($carousel-indicator-*)는 CSS 변수로
+                               노출되지 않으므로, bootstrap.css 다음에 로드되는 커스텀 CSS 에서 .carousel-indicators [data-bs-target]
+                               와 같이 선택자로 해당 요소를 직접 지정하고 일반 CSS 속성을 통해 크기·간격·투명도·모서리 등을 지정하여
+                               기본 규칙을 덮어쓰는 형태로 커스터마이징 가능.
+                            3) Sass 재빌드가 필요한 경우는 인디케이터를 넘어 캐러셀 전반을 일관되게
+                               테마화하거나, 유틸리티 맵까지 확장할 때 사용.
 
 - .carousel-control-prev / .carousel-control-next : 좌/우 가장자리에 위치한 이전·다음 버튼.
                                                     position:absolute + top:0 + bottom:0 + width:15% 로 세로 전체를 채우는 넓은 클릭 영역을
@@ -142,19 +170,14 @@
 - .carousel-control-prev-icon / -next-icon : 버튼 안에 들어가는 ‹ › 모양의 아이콘으로써, SVG data-uri 배경 이미지로 구현(아이콘 파일 불필요).
 
 - .visually-hidden : 화면에는 안 보이지만 스크린 리더에는 읽히는 접근성 확보용 텍스트 클래스.
-
-
-    ── 추가 유틸리티 ──
-
-- .fs-5 : font-size 유틸리티로써, Bootstrap 의 폰트 크기 스케일 fs-1 ~ fs-6 로 지정 가능.
-          ( fs-1 : 가장 크고, fs-6 : 가장 작음 )
+                     ( Tailwind CSS 의 .sr-only 에 대응 )
 
     ##################################################################################################################
 
     -->
     <main class="container py-5">
-        <p class="text-primary fw-semibold small>학습 순서 07</p>
-        <h1 class=" h2">Modal, Dropdown, Carousel</h1>
+        <p class="text-primary fw-semibold small">학습 순서 07</p>
+        <h1 class="h2">Modal, Dropdown, Carousel</h1>
 
         <div class="d-flex flex-wrap gap-2 mt-4">
             <div class="dropdown">
@@ -165,8 +188,7 @@
                     <li><a class="dropdown-item" href="08_landing_page.html">랜딩 페이지</a></li>
                 </ul>
             </div>
-            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#lessonModal">대화상자
-                열기</button>
+            <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#lessonModal">대화상자 열기</button>
         </div>
 
         <div class="modal fade" id="lessonModal">
@@ -187,20 +209,19 @@
         <div id="lessonCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
             <div class="carousel-inner rounded">
                 <div class="carousel-item active">
-                    <div class="d-flex align-items-center justify-content-center bg-primary text-white"
-                        style="min-height: 220px;">
+
+                    <!-- 편의상 style="min-height: 220px;" 와 같이 인라인 사용  -->
+                    <div class="d-flex align-items-center justify-content-center bg-primary text-white" style="min-height: 220px;">
                         <p class="display-6 mb-0">Sass</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <div class="d-flex align-items-center justify-content-center bg-dark text-white"
-                        style="min-height: 220px;">
+                    <div class="d-flex align-items-center justify-content-center bg-dark text-white" style="min-height: 220px;">
                         <p class="display-6 mb-0">Tailwind CSS</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <div class="d-flex align-items-center justify-content-center bg-success text-white"
-                        style="min-height: 220px;">
+                    <div class="d-flex align-items-center justify-content-center bg-success text-white" style="min-height: 220px;">
                         <p class="display-6 mb-0">Bootstrap</p>
                     </div>
                 </div>
@@ -221,9 +242,7 @@
         </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 
 </html>

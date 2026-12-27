@@ -1,0 +1,34 @@
+{
+  "name": "modern-web-technologies-sass-tailwind-css-bootstrap",
+  "version": "1.0.0",
+  "description": "## 1. 프로젝트 소개 (Overview)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/psykiller1/modern-web-technologies-Sass-tailwind-css-bootstrap.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/psykiller1/modern-web-technologies-Sass-tailwind-css-bootstrap/issues"
+  },
+  "homepage": "https://github.com/psykiller1/modern-web-technologies-Sass-tailwind-css-bootstrap#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "bootstrap": "^5.3.9",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "fast-glob": "^3.3.3",
+    "sass": "^1.109.0",
+    "vite": "^8.4.5"
+  }
+}

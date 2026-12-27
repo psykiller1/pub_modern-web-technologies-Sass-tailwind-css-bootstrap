@@ -9,13 +9,15 @@
     <!-- custom.scss 와 custom2.scss 를 각각 Sass 로 컴파일하여 Bootstrap CSS 를 연결. -->
     <link href="scss/custom.css" rel="stylesheet">
     <!-- <link href="scss/custom2.css" rel="stylesheet"> -->
+
+    <!-- <script type="module" src="./main.js"></script> -->
 </head>
 
 <body class="bg-body-tertiary">
     <!--
                 < Bootstrap Sass 커스터마이징 결과 확인 >
 
-        - CDN CSS 대신 커스터마이즈한 scss/custom.scss 를 컴파일한 css/custom.css 를 연결.
+        - CDN CSS 대신 커스터마이즈한 scss/custom.scss 를 컴파일한 scss/custom.css 를 연결.
         - btn-primary 의 색상과 카드의 둥근 모서리는 Sass 변수 재정의 결과.
         - text-shadow-soft 와 text-shadow-strong 은 Utilities API 맵에서 추가한 사용자 클래스.
         - custom.scss 를 바꾸면 Sass 컴파일 명령을 다시 실행해 CSS 결과를 갱신.

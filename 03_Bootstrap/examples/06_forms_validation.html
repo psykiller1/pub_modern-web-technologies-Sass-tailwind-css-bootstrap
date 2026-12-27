@@ -15,7 +15,7 @@
 
 - form : Bootstrap 에서 <form> 자체는 스타일을 거의 주지 않고, 각 입력 요소가 개별 클래스로
          모양을 갖는 구조.
-         따라서 form 태그 자체는 의미(semantic)를 갖는 태그로써, 스타일용 클래스가 아니,
+         따라서 form 태그 자체는 의미(semantic)를 갖는 태그로써, 스타일용 클래스가 아닌,
          JS 가 폼을 찾기 위한 "마커(표시) 클래스"(needs-validation)를 설정하는 용도로만 존재.
 
 
@@ -87,7 +87,7 @@
                                         .was-validated .form-control:invalid~.invalid-feedback 로 설정되어 있어,
                                         valid 일 때는 valid-feedback 만을 display:block 으로 설정하고, .invalid 일 때는
                                         invalid-feedback 만 display:block 으로 설정.
-                                        따라서 form-control 과 반드시 같은 부모 요소 안의 형제 요소로 
+                                        따라서 form-control 과 반드시 같은 부모 요소 안의 형제 요소로 존재해야만
                                         CSS 형제 선택자가 매칭됨.
                                         invalid 는 빨간 글자(--bs-danger), valid 는 초록 글자(--bs-success).
 -->
@@ -117,7 +117,7 @@
                             <!-- 
                                 - HTML 규칙상 <option> 에 value 가 없으면 태그 사이의 텍스트가 그대로 전송.
                                   단, 표시 텍스트가 바뀌면 전송 값도 같이 바뀌고, 공백/대소문자가 섞여 비교가 어려워지므로,
-                                  일반적으로 실무에서는 명시.
+                                  일반적으로 실무에서는 value 속성을 명시하는 것을 권장.
 
                                 - required 설정으로 <option> 의 value 가 비어있지 않아야 유효한데, 첫 번째 option 의 value 를
                                   빈 문자열("")로 설정하면 페이지 로드 시 "선택" 이 기본 표시되지만 value="" 로 검증 실패(invalid)
@@ -159,8 +159,9 @@
         document.querySelector(".needs-validation").addEventListener("submit", function (event) {
 
             /* 
-                실제 제출 동작이 이루어지면, 새로고침으로 인해 form 에 .was-validated 가 추가되어 발생되는
-                :valid 와 :invalid 각각에 따른 효과를 확인 불가하여 아래 코드로 form 의 기본 제출 동작을 제거.
+                실제 제출 동작이 이루어지면, 새로고침으로 인해 form 에 .was-validated 가 추가되는 것을 확인
+                할 수 없어, .was-validated 로 발생되는 :valid 와 :invalid 각각에 따른 효과를 확인 불가.
+                따라서 아래 코드로 form 의 기본 제출 동작을 제거.
             */
             event.preventDefault();
             this.classList.add("was-validated");
